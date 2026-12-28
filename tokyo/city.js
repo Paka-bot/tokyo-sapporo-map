@@ -1,4 +1,4 @@
-window.CITY={web:1,gk:"AIzaSyBbGd2XBX7cFUkJ5moT5a_6ltHEasqzD-0",key:'tokyo',name:'도쿄',title:'도쿄 놀고먹을지도',url:location.origin+location.pathname.replace(/index\.html$/,''),jp:'東京',w:'구',wo:'구를',kx:90.3,o:[139,35],ver:'11',
+window.CITY={web:1,gk:"AIzaSyBbGd2XBX7cFUkJ5moT5a_6ltHEasqzD-0",key:'tokyo',name:'도쿄',title:'도쿄 놀고먹을지도',url:location.origin+location.pathname.replace(/index\.html$/,''),jp:'東京',w:'구',wo:'구를',kx:90.3,o:[139,35],ver:'12',
 home:[[139.572,35.602],[139.838,35.745]],mb:[[138.7,34.5],[140.6,36.4]],tb:[139.15,35.2,140.05,36.0],mz:8.500,tz:9,big:[[138,34],[141,34],[141,37],[138,37],[138,34]],
 start:{i:'akihabara',n:'아키하바라',lb:'아키하바라역 출발',lo:139.7731,la:35.6984},from:'아키하바라에서 ',
 days:['2027-01-05','2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10','2027-01-11','2027-01-12'],evt:'1/5~1/12에 도쿄에서 열리는 것',gl:'자전거 빌리는 법, 예약이 필요한 곳, 짐 맡기기, 센토 이용법을 모았어요.',to:{n:'삿포로',u:'../sapporo/'},
