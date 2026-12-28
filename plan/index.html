@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>대략 일정</title>
+<meta name="robots" content="noindex"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#fbf7f2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#202936">
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:"SUITE Variable";font-weight:300 900;font-display:swap;src:url(../tokyo/font/suite.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#202936);--card:light-dark(#fff,#2b3647);--ink:light-dark(#2d2621,#eff3f8);--ink2:light-dark(#675c54,#bcc8d6);--line:light-dark(#ebe3da,#3e4b5e);--fill:light-dark(#f4ede5,#364356);--red:light-dark(#b8321f,#ff9c88);--t:light-dark(#b5421a,#ffc145);--s:light-dark(#1d5f95,#62beff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,b,summary,.bk,.day{font-family:"SUITE Variable","Pretendard Variable",sans-serif}
+header{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;max-width:760px;margin:auto}
+.bk{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border:0;border-radius:13px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:750;cursor:pointer}.bk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:22px;font-weight:850;margin:0;letter-spacing:-.01em}
+main{max-width:760px;margin:auto;padding:4px 12px calc(40px + env(safe-area-inset-bottom))}
+.lead{margin:4px 2px 0;color:var(--ink2)}
+h2{font-size:20px;font-weight:850;margin:26px 2px 10px}h2 small{font:600 15px "Pretendard Variable",sans-serif;color:var(--ink2);margin-left:6px}
+.T{--c:var(--t)}.S{--c:var(--s)}
+details{background:var(--card);border-radius:16px;margin-top:8px;overflow:hidden}
+summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) 60px;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;min-height:76px}summary::-webkit-details-marker{display:none}
+.day{text-align:center;font-weight:850;font-size:19px;line-height:1.15;color:var(--c)}.day small{display:block;font-size:14px;font-weight:700;margin-top:3px;color:var(--ink2)}.hol .day,.hol .day small{color:var(--red)}
+summary b{display:block;font-size:17px;font-weight:800;line-height:1.35}summary span{display:block;font:500 15px/1.4 "Pretendard Variable",sans-serif;color:var(--ink2);margin-top:2px}
+summary img{width:60px;height:56px;border-radius:12px;object-fit:cover;display:block}
+details[open]{outline:2px solid var(--c)}details[open] summary img,details[open] summary .ni{visibility:hidden}
+.ni{display:grid;place-items:center;background:#1a706a;color:#fff}.ni svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}summary .ni{width:60px;height:56px;border-radius:12px}.mp .ni{height:100%;padding-bottom:22px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.in{padding:0 14px 16px}
+ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+li i{font-style:normal;font-weight:750;color:var(--c);font-variant-numeric:tabular-nums}li b{display:block;font-weight:800;line-height:1.4}li p{margin:2px 0 0;font-size:15px;color:var(--ink2);line-height:1.5}
+.mp{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-top:6px}.mp a{position:relative;display:block;height:78px;border-radius:13px;overflow:hidden;text-decoration:none;color:#fff}.mp img{width:100%;height:100%;object-fit:cover;display:block}.mp span{position:absolute;inset:auto 0 0;padding:22px 9px 6px;font:750 14px/1.25 "SUITE Variable","Pretendard Variable",sans-serif;background:linear-gradient(transparent,rgb(10 16 26/.88))}
+.mh{margin:12px 0 0;font-size:14px;font-weight:650;color:var(--ink2)}
+.nt{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:var(--fill);font-size:15px;line-height:1.5}
+ul{margin:0;padding:4px 16px;background:var(--card);border-radius:16px;list-style:none}ul li{display:block}ul li:first-child{border-top:0}
+a.l{color:var(--s);font-weight:700}
+</style></head>
+<body><header><button class="bk" type="button" id="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>뒤로</button><h1>대략 일정</h1></header>
+<main><p class="lead">날짜를 누르면 그날 할 일이 나와요. 정해진 건 아니니 그날 기분에 따라 바꾸세요.</p><div id="o"></div></main>
+<script>{
+const D=[
+['T','도쿄','1/5~1/11'],
+['0105','1/5','화','간다묘진, 간다 옛 거리','저녁은 아귀 전골과 마루노우치 조명','akihabara',[
+ ['오후','간다묘진','새해 첫 업무를 시작한 회사들이 단체로 참배하러 와서 정월 분위기가 나요. 경내는 무료예요.','akihabara'],
+ ['간식','다케무라 단팥죽','간다의 옛 과자집이에요. 1/5에 여는지는 확인하지 못했어요.','kanda'],
+ ['17:00','이세겐 아귀 전골','저녁 17:00~21:00, 월요일 휴무예요. 1/5 영업은 확인하지 못했으니 먼저 전화하세요. 03-3251-1229','kanda'],
+ ['밤','마루노우치 조명 거리','23:00까지 켜져 있어요. 무료예요.','marunouchi']]],
+['0106','1/6','수','후카가와 칠복신, 기요스미','저녁은 신주쿠 역 도시락 대회','kiyosumi',[
+ ['오전','후카가와 칠복신 걷기','1/7까지만 하던 해가 있어서 1/6에 도는 편이 안전해요. 올해 날짜는 확인 필요예요.','kiyosumi'],
+ ['낮','기요스미 정원','9:00~17:00, 입장은 16:30까지. 150엔이에요.','kiyosumi'],
+ ['오후','스모크북스','헌책방이에요. 11:00~17:00이고 중간에 쉬는 시간이 있어요.','kiyosumi'],
+ ['저녁','게이오백화점 역 도시락 대회','1/6이 첫날이에요. 20:00까지 해요.','nishishinjuku']]],
+['0107','1/7','목','기타카마쿠라, 가마쿠라, 에노시마','노을 보고 「쇼난의 보석」 조명','kamakura',[
+ ['아침','엔가쿠지','기타카마쿠라역에서 시작해요. 8:30~16:00, 500엔이에요.','kamakura'],
+ ['낮','쓰루가오카하치만구와 가마쿠라 대불','대불은 17:00까지, 300엔이에요.','kamakura'],
+ ['16:43','에노시마에서 해넘이','16시쯤 섬에 닿으면 넉넉해요.','enoshima'],
+ ['17:00','쇼난의 보석 조명','평일은 17:00~20:00, 500엔이에요.','enoshima']],
+ '흐리면 1/9와 바꾸세요. 그러면 1/9에만 열리는 오에도 골동품 시장은 못 봐요.'],
+['0108','1/8','금','야나카, 네즈, 불 축제','저녁은 구라마에 증류소 바와 목욕탕','yanaka',[
+ ['오전','야나카 골목과 카야바 커피','오래된 집을 고친 찻집이에요. 월요일만 쉬어요.','yanaka'],
+ ['오전','네즈 신사','붉은 문이 줄지어 있어요. 6:00~17:00, 무료예요.','nezu'],
+ ['13:00','도리고에 신사 불 축제 「돈도야키」','13:00~14:00쯤이에요. 시작 시각은 가기 전에 한 번 더 확인하세요.','asakusabashi'],
+ ['오후','카키모리','노트와 잉크를 고르는 문구점이에요. 11:00~18:00, 노트 주문은 17:30까지예요.','kuramae'],
+ ['18:00','도쿄 리버사이드 증류소 바','바는 18:00~23:00이에요.','kuramae'],
+ ['밤','다이코쿠유','노천탕이 있는 동네 목욕탕이에요. 600엔이고 밤새 열어요.','oshiage']]],
+['0109','1/9','토','오에도 골동품 시장, 니시오기','저녁은 고엔지 헌옷, 레코드, 목욕','yurakucho',[
+ ['9:00','오에도 골동품 시장','9:00~16:00, 무료예요. 비가 오면 취소돼요.','yurakucho'],
+ ['오후','니시오기쿠보 골동품 거리','작은 가게들이 역 둘레에 흩어져 있어요.','nishiogi'],
+ ['저녁','고엔지 헌옷과 레코드','가게는 대개 낮부터 저녁까지 열어요.','koenji'],
+ ['밤','고스기유','600엔이에요. 토요일은 아침 8:00부터 열어요.','koenji']],
+ '지브리 미술관 표가 있으면 오후를 기치조지로 바꾸세요. 현장 판매는 없어요.','kichijoji'],
+['0110','1/10','일','시모키타자와, 고토쿠지','저녁은 산겐자야에서 노을','shimokita',[
+ ['11:00','시모키타자와','헌옷 가게와 옛 선로 자리 산책길이에요.','shimokita'],
+ ['14:00','고토쿠지','고양이 인형을 사려면 사무소가 닫는 15:00 전에 가세요.','gotokuji'],
+ ['오후','세타가야선 전차','두 칸짜리 전차를 타고 산겐자야로 가요.','sangenjaya'],
+ ['16:45','캐럿타워에서 해넘이','무료 전망 로비예요. 16:30까지 올라가세요. 맑으면 후지산도 보여요.','sangenjaya']]],
+['0111','1/11','월·공휴일','부도칸 무도 행사, 진보초','저녁은 쓰키시마 몬자','kudan',[
+ ['12:00','부도칸 가가미비라키와 첫 수련','떡을 나누고 무도 시범을 보이는 새해 행사예요. 무료예요.','kudan'],
+ ['오후','진보초 헌책방과 오차노미즈 악기점','공휴일에 쉬는 헌책방도 있어요.','jimbocho'],
+ ['저녁','쓰키시마 몬자 거리','공휴일 영업은 가게마다 달라요.','tsukishima']],
+ '스모 표가 있으면 오후를 료고쿠로 바꾸세요. 12/28에 공식 영어 사이트는 매진이었어요.','ryogoku'],
+['S','삿포로','1/12~1/16'],
+['0112','1/12','화','삿포로 도착, 시내 걷기','저녁은 징기스칸과 재즈','akarenga',[
+ ['오후','삿포로 시계탑','17:10까지, 입장은 17:00까지. 350엔이에요.','akarenga'],
+ ['해 질 녘','TV타워','22:00까지, 1,200엔이에요.','odori'],
+ ['17:00','징기스칸 다루마 본점','예약을 안 받아요. 문 여는 17:00에 맞춰 가세요.','susukino'],
+ ['19:30','디밥 재즈 클럽 공연','19:00에 문을 열어요. 예약하면 3,100엔, 당일은 3,600엔이에요.','nishi11']],
+ '내일 스키장에 가려면 오늘 17:00까지 스키버스를 왕복으로 예약하세요.'],
+['0113','1/13','수','삿포로 국제스키장','저녁은 시내 목욕과 스스키노','kokusai',[
+ ['아침','스키버스','시내에서 편도 2,200엔이에요. 전날 17:00까지 예약해요.','kokusai'],
+ ['9:00','국제스키장','17:00까지 해요. 1일권은 인터넷 6,700엔, 창구 7,000엔이에요.','kokusai'],
+ ['저녁','도카쿄에서 목욕','24:00까지, 2,750엔이에요. 21:00 뒤에는 1,980엔이에요.','minami7'],
+ ['밤','스스키노에서 늦은 저녁','지하철은 밤 12시 10분대에 끝나요.','susukino']],
+ '스키 뒤에 호헤이쿄 온천까지 가면 돌아오는 막차(17:00)를 놓쳐요. 그래서 시내 목욕으로 잡았어요.'],
+['0114','1/14','목','오타루 운하와 유리 거리','저녁은 모이와산 야경','unga',[
+ ['낮','사카이마치 거리','미나미오타루역에서 내려 유리 가게와 오르골당을 지나요. 열차는 편도 800엔이에요.','sakaimachi'],
+ ['16:30','오타루 운하 푸른 조명','해가 16:23쯤 져요. 조명은 22:30까지예요.','unga'],
+ ['밤','모이와산 야경','올라가는 마지막 로프웨이는 21:30, 왕복 2,100엔이에요. 눈보라가 치면 멈춰요.','fushimi']]],
+['0115','1/15','금','노보리베쓰 온천','저녁은 스스키노 재즈 찻집','noboribetsu',[
+ ['9:20','직행버스 출발','11:05에 닿아요. 편도 3,800엔이고 인터넷 예약만 돼요.','noboribetsu'],
+ ['11:05','지고쿠다니 산책','유황 연기가 솟는 골짜기예요. 무료이고 길이 얼어 미끄러워요.','noboribetsu'],
+ ['낮','다이이치 다키모토칸 목욕','9:00부터 열어요. 2,500엔에 수건이 들어 있어요.','noboribetsu'],
+ ['13:35','돌아오는 버스','하루 한 대뿐이에요. 15:20에 삿포로역 앞에 닿아요.','noboribetsu'],
+ ['저녁','재즈 킷사 보사','레코드를 트는 찻집이에요. 다음 날 1:00까지 열어요.','susukino']],
+ '더 오래 있고 싶으면 특급열차가 있어요. 노보리베쓰 17:05 출발, 삿포로 18:23 도착이에요.'],
+['0116','1/16','토','니조시장 아침, 공항으로','','nijo',[
+ ['7:00','니조시장에서 해산물 아침','가게마다 여는 시간이 달라요.','nijo'],
+ ['오전','신치토세 공항으로','삿포로역에서 쾌속 열차로 37분, 1,230엔이에요. 비행기 2시간 전에 닿게 가고, 눈이 오면 더 일찍 나서세요.','chitose']]]
+];
+const HN={akihabara:'아키하바라',kanda:'간다 스다초',marunouchi:'마루노우치',kiyosumi:'기요스미시라카와',nishishinjuku:'니시신주쿠',kamakura:'가마쿠라',enoshima:'에노시마',yanaka:'야나카',nezu:'네즈',asakusabashi:'아사쿠사바시',kuramae:'구라마에',oshiage:'오시아게',yurakucho:'유라쿠초',nishiogi:'니시오기쿠보',koenji:'고엔지',kichijoji:'기치조지',shimokita:'시모키타자와',gotokuji:'고토쿠지',sangenjaya:'산겐자야',kudan:'구단시타',jimbocho:'진보초',tsukishima:'쓰키시마',ryogoku:'료고쿠',akarenga:'시계탑',odori:'오도리 공원',susukino:'스스키노',nishi11:'니시11초메',kokusai:'국제스키장',minami7:'스스키노 남쪽',sakaimachi:'사카이마치',unga:'오타루 운하',fushimi:'모이와산',noboribetsu:'노보리베쓰',nijo:'니조시장',chitose:'신치토세 공항'};
+const im=(q,h)=>h==='kamakura'||h==='enoshima'?`<i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${h==='kamakura'?'M3 5c6 2 12 2 18 0M5 10h14M7 6.500V21M17 6.500V21M12 6.500V10':'M2 9c3-3 5-3 7 0s5 3 7 0 4-3 6-1M2 16c3-3 5-3 7 0s5 3 7 0 4-3 6-1'}"/></svg></i>`:`<img src="../${q}/thumb/${h}.jpg" alt="" loading="lazy">`;
+let c='T',city='tokyo',o='';
+for(const d of D){if(d.length===3){c=d[0];city=c==='T'?'tokyo':'sapporo';o+=`<h2>${d[1]}<small>${d[2]}</small></h2>`;continue}
+ const[k,m,w,t,e,p,L,n,x]=d,hs=[...new Set([...L.map(l=>l[3]),...(x?[x]:[])])];
+ o+=`<details id="d${k}" class="${c}${/토|일/.test(w)&&!/요일/.test(w)?' hol':''}"><summary><div class="day">${m}<small>${w.replace('·','<br>')}</small></div><div><b>${t}</b>${e?`<span>${e}</span>`:''}</div>${im(city,p)}</summary><div class="in"><ol>${L.map(l=>`<li><i>${l[0]}</i><div><b>${l[1]}</b><p>${l[2]}</p></div></li>`).join('')}</ol>${n?`<p class="nt">${n}</p>`:''}<p class="mh">누르면 지도에서 그 동네가 열려요</p><div class="mp">${hs.map(h=>`<a href="../${city}/#${h}">${im(city,h)}<span>${HN[h]}</span></a>`).join('')}</div></div></details>`}
+o+=`<h2>미리 예약할 것</h2><ul><li><b>1/15 노보리베쓰 버스 왕복</b><p>당일치기가 되는 버스는 하루 한 쌍뿐이에요. <a class="l" href="https://www.donanbus.co.jp/map/sap_onsen">도난버스</a></p></li><li><b>1/13 국제스키장 버스 왕복</b><p>1/12 17:00까지 인터넷으로 해요.</p></li><li><b>1/12 디밥 재즈 공연</b><p>예약하면 500엔 싸요.</p></li></ul>`;
+document.getElementById('o').innerHTML=o;
+const A=[...document.querySelectorAll('details')];
+A.forEach(e=>e.addEventListener('toggle',()=>{if(!e.open){if(location.hash==='#'+e.id)history.replaceState(null,'',location.pathname);return}A.forEach(x=>{if(x!==e)x.open=false});history.replaceState(null,'','#'+e.id);const y=e.getBoundingClientRect().top;if(y<62||y>innerHeight*.6)scrollTo({top:scrollY+y-68,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
+const j=new Date(Date.now()+324e5),td='d'+String(j.getUTCMonth()+1).padStart(2,'0')+String(j.getUTCDate()).padStart(2,'0'),op=document.getElementById(location.hash.slice(1))||(j.getUTCFullYear()===2027?document.getElementById(td):null);
+if(op&&op.matches('details'))op.open=true;
+document.getElementById('bk').onclick=()=>{if(document.referrer.startsWith(location.origin)&&history.length>1)history.back();else location.href='../tokyo/'};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
+}</script><script>{const V='2b36327e25',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script></body></html>

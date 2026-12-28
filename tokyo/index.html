@@ -15,13 +15,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
+<style>@media(max-width:820px){.fr{right:148px}}@media(max-width:560px){.fr{right:92px}.nv a{padding:0 5px}}@media(max-width:430px){.fr:not(:has(#q:focus)):not(:has(#q:not(:placeholder-shown))) .find svg{display:none}}@media(max-width:380px){.fr{right:82px}.nv a{padding:0 3px}}@media(max-width:350px){.fr{left:186px}#back{font-size:0;padding:0 6px}.find{padding:0 6px}}</style>
 </head>
 <body>
 <header class="top">
   <button id="back" class="bk" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>뒤로</button>
   <div class="tt"><h1>도쿄 놀고먹을지도</h1><p id="lead">위 스위치로 놀거리와 먹을거리를 바꿔 가며 보세요.</p></div>
   <div class="seg" role="group" aria-label="지도에 보여 줄 것"><button type="button" data-m="play" class="on" aria-pressed="true">놀거리</button><button type="button" data-m="eat" aria-pressed="false">먹을거리</button></div>
-  <nav class="nv" aria-label="다른 화면"><a href="#events" data-v="events">이벤트</a><a href="#guide" data-v="guide">꿀팁</a></nav>
+  <nav class="nv" aria-label="다른 화면"><a href="#events" data-v="events">이벤트</a><a href="#guide" data-v="guide">꿀팁</a><a href="../plan/">일정</a></nav>
 </header>
 <main>
 <section id="v-map">
@@ -43,6 +44,6 @@
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script src="city.js"></script>
 <script src="app.js"></script>
-<script>{const V='4db25c8b22',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script><script>window.__keep=async()=>{const c=await caches.open('map-2'),D=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).filter(u=>!/maps\.g/.test(u)),J=['places','eat','events','guide','hoods','best','map','zones','ph','wiki','tl'].map(f=>new URL('data/'+f+'.json',location.href).href),R=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&!u.includes('/tiles/')||/cdn\.jsdelivr\.net|fonts\.g(static|oogleapis)\.com/.test(u));let bad=0;await Promise.all([...new Set([location.href.split('#')[0],...D,...J,...R])].map(async u=>{try{if(await c.match(u))return;const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}catch{bad++}}));return bad};if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(()=>new Promise(r=>setTimeout(r,2500))).then(()=>__keep()).catch(()=>{}))</script>
+<script>{const V='2b36327e25',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script><script>window.__keep=async()=>{const c=await caches.open('map-2'),D=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).concat(new URL('../plan/',location.href).href).filter(u=>!/maps\.g/.test(u)),J=['places','eat','events','guide','hoods','best','map','zones','ph','wiki','tl'].map(f=>new URL('data/'+f+'.json',location.href).href),R=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&!u.includes('/tiles/')||/cdn\.jsdelivr\.net|fonts\.g(static|oogleapis)\.com/.test(u));let bad=0;await Promise.all([...new Set([location.href.split('#')[0],...D,...J,...R])].map(async u=>{try{if(await c.match(u))return;const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}catch{bad++}}));return bad};if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(()=>new Promise(r=>setTimeout(r,2500))).then(()=>__keep()).catch(()=>{}))</script>
 </body>
 </html>
