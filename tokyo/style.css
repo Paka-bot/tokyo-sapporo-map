@@ -254,3 +254,5 @@ small u{text-decoration:none;font-weight:700;margin-left:6px;white-space:nowrap}
 .noph{overflow:hidden;position:relative}.noph img{width:100%;height:100%;object-fit:cover;display:block}
 
 .btn,.c,.wb,.seg button,.mbtn,.sob,.gob,.ra a,.ra button,.nr b,.hr b,.tg2 b,.evl2 b,.kd b,.bst h3,#title,.ew,summary{font-family:"SUITE Variable","Pretendard Variable",sans-serif}
+
+.sv{margin-top:18px}.sv .btn{width:100%;margin-top:8px}

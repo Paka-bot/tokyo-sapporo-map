@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
+<head><script>performance.setResourceTimingBufferSize?.(3000)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>삿포로 놀고먹을지도</title>
 <meta name="description" content="삿포로와 오타루, 조잔케이, 노보리베쓰에서 놀 거리와 먹을 거리를 움직이는 실제 지도 위에서 동네별, 종류별로 고르는 여행 안내서. 관광명소, 전망, 미술관, 스키장 코스, 온천, 골목, 쇼핑, 빈티지, 1월 이벤트를 핀으로 보여 주고 장소마다 시간, 요금, 예약 방법, 팁을 적었다. 스위치를 누르면 라멘, 수프카레, 징기스칸, 스시, 시메 파르페 같은 음식 종류별 맛집 지도로 바뀐다. 공항 가는 법, 눈길 걷기, 스키와 온천 버스 안내도 있다.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#fbf7f2">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#fbf7f2">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#202936">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon-180.png">
@@ -42,6 +43,6 @@
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script src="city.js"></script>
 <script src="app.js"></script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))</script>
+<script>window.__keep=async()=>{const c=await caches.open('map-2'),D=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).filter(u=>!/maps\.g/.test(u)),J=['places','eat','events','guide','hoods','best','map','zones','ph','wiki','tl'].map(f=>new URL('data/'+f+'.json',location.href).href),R=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&!u.includes('/tiles/')||/cdn\.jsdelivr\.net|fonts\.g(static|oogleapis)\.com/.test(u));let bad=0;await Promise.all([...new Set([location.href.split('#')[0],...D,...J,...R])].map(async u=>{try{if(await c.match(u))return;const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}catch{bad++}}));return bad};if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(()=>new Promise(r=>setTimeout(r,2500))).then(()=>__keep()).catch(()=>{}))</script>
 </body>
 </html>
