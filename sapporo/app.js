@@ -416,14 +416,14 @@ temple:['=卍','#7a6a2a',15.500,'절'],shrine:[CAT.shrine[2],'#a8432b',15.500,'�
 POIL.push(...Object.keys(POI).map(k=>'poi-'+k));
 // 어두운 화면에서는 지도도 같은 밝기로 맞춘다
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
-const DKC={'#f6f1e9':'#3a352f','#bfe2b0':'#41543b','#cfe3c2':'#3d4937','#9fd3f0':'#2f4a5b','#e9e0d4':'#4a443d','#cfc1ae':'#5e564d','#cdbfae':'#6e6458','#b7a58f':'#85775f','#d9cdbd':'#322d28','#ecd3a6':'#3a3226','#fff6e2':'#7a6d54','#f3c98b':'#8f7347','#7d6a58':'#a89684','#4a382b':'#ffd9bd','#8a5a3c':'#c7a184','#f3ede4':'#2b2722','#4b423b':'#1d1a16','#fff':'#2b2722'};
+const DKC={'#f6f1e9':'#333f4f','#bfe2b0':'#3b5850','#cfe3c2':'#38514f','#9fd3f0':'#285473','#e9e0d4':'#425064','#cfc1ae':'#56667b','#cdbfae':'#65768d','#b7a58f':'#8091a8','#d9cdbd':'#2a3443','#ecd3a6':'#323c4c','#fff6e2':'#7d8aa0','#f3c98b':'#a3936b','#7d6a58':'#9aabc1','#4a382b':'#ffd9bd','#8a5a3c':'#b9c8dc','#f3ede4':'#242e3c','#4b423b':'#18212c','#fff':'#242e3c'};
 const hsl=(x,L,S)=>{const n=x.length<5?[...x.slice(1)].map(c=>parseInt(c+c,16)):[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),[r,g,b]=n.map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;const l=(M+m)/2,s=d?d/(1-Math.abs(2*l-1)):0,q=Math.min(s,S),k=q*Math.min(L,1-L),f=n=>{const t=(n+h*2)%12;return Math.round(255*(L-k*Math.max(-1,Math.min(t-3,9-t,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)};
 const PV={};let DK=false;
 function cv(l,p,v){if(!DK)return v;const hex=/^#[0-9a-f]{3,6}$/i;
   if(p==='fill-opacity'&&(l==='wf'||l==='zf'))return v;
   if(l==='wf'&&p==='fill-color')return['match',['get','col'],...[...new Set(WD.map(w=>w.c))].flatMap(c=>[c,hsl(c,.40,.34)]),'#5a5249'];
   if(!/color/.test(p))return v;
-  const w=x=>Array.isArray(x)?x.map(w):typeof x!=='string'||!hex.test(x)?x:p==='text-halo-color'?'#211d19':p==='text-color'?(x==='#fff'?x:hsl(x,.86,.6)):l==='zf'?hsl(x,.38,.36):['min','ter','srv'].includes(l)&&x==='#fff'?'#625a50':['dot','dte','hc'].includes(l)?x:l==='std'&&p==='circle-color'?'#f5efe8':DKC[x]||x;return w(v)}
+  const w=x=>Array.isArray(x)?x.map(w):typeof x!=='string'||!hex.test(x)?x:p==='text-halo-color'?'#1b2430':p==='text-color'?(x==='#fff'?x:hsl(x,.86,.6)):l==='zf'?hsl(x,.38,.36):['min','ter','srv'].includes(l)&&x==='#fff'?'#5b6a7f':['dot','dte','hc'].includes(l)?x:l==='std'&&p==='circle-color'?'#eff3f8':DKC[x]||x;return w(v)}
 function recolor(){const d=dark();if(d===DK||!map)return;DK=d;for(const l in PV)for(const p in PV[l])if(map.getLayer(l))map.__set(l,p,cv(l,p,PV[l][p]))}
 async function start(M){
   if(!window.maplibregl)throw Error('no map');
