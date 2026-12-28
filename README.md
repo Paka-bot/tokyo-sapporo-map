@@ -1,1 +1,5 @@
-# tokyo-sapporo-map
+# 놀고먹을지도
+
+도쿄와 삿포로에서 놀 곳과 먹을 곳을 동네별로 보는 지도입니다.
+
+지도 데이터: © OpenStreetMap 기여자(ODbL), OpenMapTiles. 사진 출처와 라이선스는 각 동네 화면에 적었습니다.
