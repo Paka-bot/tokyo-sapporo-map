@@ -599,7 +599,13 @@
 "장소끼리 떨어져 있어서 지하철 두 노선 중 하나를 골라 묶어요.",
 "1/12(화)에는 덴진야마 스튜디오가 쉬어요.",
 "도요히라 신사 골동 시장은 4~11월에만 열려서 겨울에는 없어요."
-]
+],
+"ph": {
+"what": "도요히라 신사",
+"page": "https://commons.wikimedia.org/wiki/File:Toyohira_Shrine.JPG",
+"artist": "禁樹なずな",
+"lic": "CC BY-SA 4.0"
+}
 },
 {
 "i": "moere",
