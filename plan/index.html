@@ -1,121 +1,159 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>대략 일정</title>
-<meta name="robots" content="noindex"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#fbf7f2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#202936">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>열두 날 일정</title>
+<meta name="robots" content="noindex"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#202936">
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 @font-face{font-family:"SUITE Variable";font-weight:300 900;font-display:swap;src:url(../tokyo/font/suite.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#202936);--card:light-dark(#fff,#2b3647);--ink:light-dark(#2d2621,#eff3f8);--ink2:light-dark(#675c54,#bcc8d6);--line:light-dark(#ebe3da,#3e4b5e);--fill:light-dark(#f4ede5,#364356);--red:light-dark(#b8321f,#ff9c88);--t:light-dark(#b5421a,#ffc145);--s:light-dark(#1d5f95,#62beff)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
-h1,h2,b,summary,.bk,.day{font-family:"SUITE Variable","Pretendard Variable",sans-serif}
-header{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;max-width:760px;margin:auto}
-.bk{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border:0;border-radius:13px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:750;cursor:pointer}.bk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-h1{font-size:22px;font-weight:850;margin:0;letter-spacing:-.01em}
-main{max-width:760px;margin:auto;padding:4px 12px calc(40px + env(safe-area-inset-bottom))}
-.lead{margin:4px 2px 0;color:var(--ink2)}
-h2{font-size:20px;font-weight:850;margin:26px 2px 10px}h2 small{font:600 15px "Pretendard Variable",sans-serif;color:var(--ink2);margin-left:6px}
-.T{--c:var(--t)}.S{--c:var(--s)}
-details{background:var(--card);border-radius:16px;margin-top:8px;overflow:hidden}
-summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) 60px;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;min-height:76px}summary::-webkit-details-marker{display:none}
-.day{text-align:center;font-weight:850;font-size:19px;line-height:1.15;color:var(--c)}.day small{display:block;font-size:14px;font-weight:700;margin-top:3px;color:var(--ink2)}.hol .day,.hol .day small{color:var(--red)}
-summary b{display:block;font-size:17px;font-weight:800;line-height:1.35}summary span{display:block;font:500 15px/1.4 "Pretendard Variable",sans-serif;color:var(--ink2);margin-top:2px}
-summary img{width:60px;height:56px;border-radius:12px;object-fit:cover;display:block}
-details[open]{outline:2px solid var(--c)}details[open] summary img,details[open] summary .ni{visibility:hidden}
-.ni{display:grid;place-items:center;background:#1a706a;color:#fff}.ni svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}summary .ni{width:60px;height:56px;border-radius:12px}.mp .ni{height:100%;padding-bottom:22px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#202936);--ink:light-dark(#1b2233,#f2f5fa);--ink2:light-dark(#525c70,#c0cad9);--fill:light-dark(#eef2f8,#334156);--red:light-dark(#d0243c,#ff9aa2);
+--day:light-dark(#e3f3ff,#35506e);--dayk:light-dark(#152a45,#f4f9ff);--dayk2:light-dark(#3f5672,#d3e2f2);--dayl:light-dark(#c4e0f5,#4b688a);--night:light-dark(#27306b,#2a3370);--nightl:#444f96;--h:"SUITE Variable","Pretendard Variable",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.in{padding:0 14px 16px}
-ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
-li i{font-style:normal;font-weight:750;color:var(--c);font-variant-numeric:tabular-nums}li b{display:block;font-weight:800;line-height:1.4}li p{margin:2px 0 0;font-size:15px;color:var(--ink2);line-height:1.5}
-.mp{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-top:6px}.mp a{position:relative;display:block;height:78px;border-radius:13px;overflow:hidden;text-decoration:none;color:#fff}.mp img{width:100%;height:100%;object-fit:cover;display:block}.mp span{position:absolute;inset:auto 0 0;padding:22px 9px 6px;font:750 14px/1.25 "SUITE Variable","Pretendard Variable",sans-serif;background:linear-gradient(transparent,rgb(10 16 26/.88))}
-.mh{margin:12px 0 0;font-size:14px;font-weight:650;color:var(--ink2)}
-.nt{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:var(--fill);font-size:15px;line-height:1.5}
-ul{margin:0;padding:4px 16px;background:var(--card);border-radius:16px;list-style:none}ul li{display:block}ul li:first-child{border-top:0}
-a.l{color:var(--s);font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 0 8px 12px;max-width:1080px;margin:auto}
+#bk{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--bg)}#bk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.days{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 12px 2px 2px}.days::-webkit-scrollbar{display:none}
+.days button{flex:none;min-width:46px;height:46px;border-radius:14px;font:800 17px/1.1 var(--h);text-align:center}.days small{display:block;font:650 13px/1.2 "Pretendard Variable",sans-serif;color:var(--ink2);margin-top:2px}
+.days .hol,.days .hol small{color:var(--red)}.days [aria-current],.days [aria-current] small{background:var(--c);color:var(--k)}.days [aria-current] small{background:none}
+.days i{flex:none;width:2px;margin:8px 4px;background:var(--fill)}
+#deck{--w:min(80vw,330px);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px calc((100% - var(--w))/2) 18px;max-width:1080px;margin:auto}#deck::-webkit-scrollbar{display:none}
+.po{position:relative;flex:none;width:var(--w);height:clamp(340px,54vh,430px);border-radius:26px;overflow:hidden;scroll-snap-align:center;background:var(--c);color:var(--k);text-align:left;transition:transform .3s;transform:scale(.94);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.po.on{transform:none}.po svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.po div{position:relative;padding:20px 20px 0}.po span{font:800 17px/1.2 var(--h)}.po h2{margin:6px 0 0;font:900 clamp(31px,9.2vw,39px)/1.12 var(--h);letter-spacing:-.035em;text-wrap:balance}
+#p{max-width:720px;margin:auto;padding:0 12px}
+.sec{padding:18px 16px 14px}.sec h3{margin:0 0 4px;font:850 21px/1.3 var(--h);letter-spacing:-.02em}
+.dy{background:var(--day);color:var(--dayk);border-radius:26px 26px 0 0;--l:var(--dayl);--m:var(--dayk2)}.dy.solo{border-radius:26px}
+.nt{background:var(--night);color:#fff;border-radius:0 0 26px 26px;--l:var(--nightl);--m:#d2d8fb}
+.su{position:relative;overflow:hidden;padding:52px 16px 34px;color:#fff;background:linear-gradient(var(--day),#ff9a5a 34px,#dd4f3f 58px,#c42f66 52%,#7a3596 82%,var(--night))}
+.su:before{content:"";position:absolute;right:24px;bottom:34px;width:92px;height:92px;border-radius:50%;background:#ffd95a}
+.su div{position:relative;max-width:calc(100% - 116px);text-shadow:0 1px 8px rgb(90 15 60/.75)}.su time{display:block;font:900 34px/1.1 var(--h);letter-spacing:-.03em}.su b{display:block;font:850 18px/1.35 var(--h);margin-top:6px}.su p{margin:3px 0 0;font-size:15px;line-height:1.5}
+.su a{color:inherit;font-weight:700;display:inline-block;padding:8px 0 4px}
+.gr{padding:12px 0 6px;border-top:1px solid var(--l)}.sec h3+.gr{border:0}
+.hd{display:flex;align-items:center;gap:11px;min-height:48px;color:inherit;text-decoration:none;font:800 17px/1.3 var(--h)}.hd img,.hd svg{width:48px;height:48px;border-radius:14px;object-fit:cover;display:block;flex:none}.hd em{margin-left:auto;font:700 14px/1 "Pretendard Variable",sans-serif;padding:10px 13px;border-radius:12px;background:var(--l)}
+.st{display:grid;grid-template-columns:59px minmax(0,1fr);padding:9px 0 3px}.st i{font:800 16px/1.5 var(--h);font-style:normal;color:var(--m)}.st b{font-weight:750;font-size:17px;line-height:1.4}.st p{margin:1px 0 0;font-size:15px;line-height:1.5;color:var(--m)}
+.mi{display:flex;gap:14px;align-items:center;margin:14px 0 0;padding:15px 18px;border-radius:22px;background:var(--c);color:var(--k)}.mi svg{flex:none;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mi b{font:850 18px/1.4 var(--h)}.mi span{display:block;font-size:14px;font-weight:650}
+.no a{color:light-dark(#0b5cad,#8fcbff);font-weight:700}.no{margin:12px 0 0;padding:13px 16px;border-radius:18px;background:var(--fill);font-size:15px;line-height:1.55}
+footer{max-width:720px;margin:34px auto 0;padding:0 16px calc(44px + env(safe-area-inset-bottom))}footer h3{font:850 20px/1.3 var(--h);margin:0 0 6px}footer p{margin:0;padding:11px 0;border-top:1px solid var(--fill);font-size:15px;color:var(--ink2)}footer b{display:block;color:var(--ink);font-size:16px}footer a{color:light-dark(#0b5cad,#8fcbff);font-weight:700}
+@media(prefers-reduced-motion:no-preference){.on .bob{animation:b 3.2s ease-in-out infinite alternate}.on .spin{animation:s 40s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes b{to{transform:translateY(-7px)}}@keyframes s{to{transform:rotate(360deg)}}}
+@media(prefers-reduced-motion:reduce){.po{transition:none}}
+@media(min-width:760px){#deck{gap:18px;scrollbar-width:thin}#deck::-webkit-scrollbar{display:block;height:10px}.days{gap:8px}}
 </style></head>
-<body><header><button class="bk" type="button" id="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>뒤로</button><h1>대략 일정</h1></header>
-<main><p class="lead">날짜를 누르면 그날 할 일이 나와요. 정해진 건 아니니 그날 기분에 따라 바꾸세요.</p><div id="o"></div></main>
+<body><div class="top"><div class="bar"><button type="button" id="bk" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><nav class="days" id="ds" aria-label="날짜"></nav></div></div>
+<main><h1 class="vh">열두 날 일정</h1><div id="deck"></div><div id="p" aria-live="polite"></div></main>
+<footer><h3>출발 전에 예약할 것</h3><p><b>1/15 노보리베쓰 버스 왕복</b>당일치기가 되는 버스는 하루 한 쌍뿐이에요. <a href="https://www.donanbus.co.jp/map/sap_onsen">도난버스에서 예약</a></p><p><b>1/6 시부야 스카이</b>15:40~16:00 입장권을 골라야 노을을 봐요. 온라인 3,400엔이에요.</p><p><b>1/13 국제스키장 버스 왕복</b>1/12 17:00까지 인터넷으로 해요.</p></footer>
 <script>{
+const R=(x,y,w,h,f,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${r?` rx="${r}"`:''}/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,P=(d,f,s,w)=>`<path d="${d}" fill="${f||'none'}"${s?` stroke="${s}" stroke-width="${w||4}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`,G=(t,s)=>`<g transform="${t}">${s}</g>`;
+const win=(x,y,n,m,f,g=13)=>{let o='';for(let i=0;i<n;i++)for(let j=0;j<m;j++)if((i*7+j*5+x)%4)o+=R(x+i*g,y+j*g,6,7,f);return o};
+const snow=(n,f,y0=0,y1=400)=>{let o='';for(let i=0;i<n;i++)o+=C((i*73+19)%320,y0+(i*97+31)%(y1-y0),1.5+i%3*1.1,f);return o};
+const cat=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,P('M-20 40V8C-24-2-22-18-18-22L-8-14H8L18-22C22-18 24-2 20 8V40Z','#fff')+P('M-17-17-10-13-16-7ZM17-17 10-13 16-7Z','#ff7d7d')+C(-8,-2,2.4,'#23263b')+C(8,-2,2.4,'#23263b')+P('M-4 4Q0 8 4 4','', '#23263b',2)+R(-17,14,34,6,'#e5334b',3)+C(0,21,5,'#ffc928')+P('M20 10C30 4 30-14 22-20L15-14C20-8 18 2 14 8Z','#fff'));
+const A={
+'0105':()=>R(0,190,58,210,'#1c1250')+win(8,204,4,12,'#7c63e6')+R(262,170,58,230,'#1c1250')+win(268,184,4,14,'#7c63e6')+R(14,166,34,92,'#ff4f8b',6)+R(272,150,30,78,'#19d3c5',6)+[182,204,226].map(y=>R(22,y,18,10,'#fff',3)).join('')+[166,186,204].map(y=>C(287,y,6,'#fff')).join('')+P('M0 356H320V400H0Z','#150c40')+G('translate(160 0)',P('M-66 180H66L74 206H-74Z','#ffe14a')+P('M-74 206H74V378H-74Z','#ff4f8b')+R(-56,218,112,74,'#120b38',8)+P('M-86 292H86L74 322H-74Z','#19d3c5')+P('M-46 306V288','','#fff',5)+C(-46,284,8,'#ffe14a')+C(10,306,7,'#ff4f8b')+C(32,306,7,'#ffe14a')+C(54,306,7,'#fff')+R(-22,334,44,26,'#c02a62',5)+R(-4,340,8,14,'#ffe14a',2)+`<g class="bob">${[[-1,0],[0,0],[1,0],[2,0],[-2,1],[-1,1],[1,1],[2,1],[3,1],[-3,1],[-3,2],[-2,2],[-1,2],[0,2],[1,2],[2,2],[3,2],[0,1],[-2,3],[2,3]].map(([a,b])=>R(a*8-4,b*8+236,8,8,'#7dffb2')).join('')}</g>`+R(-5,278,10,6,'#fff')),
+'0106':()=>R(0,170,86,150,'#7b2cbf')+R(10,184,64,46,'#ffe14a',5)+R(10,240,64,28,'#25d0e6',5)+R(236,150,84,170,'#5a189a')+R(246,164,62,60,'#25d0e6',5)+R(246,234,62,34,'#fff',5)+R(96,216,60,104,'#9d4edd')+win(104,228,4,6,'#ffd6ec')+R(168,196,58,124,'#c77dff')+win(176,208,4,7,'#fff')+P('M0 306H320V400H0Z','#3c1053')+[0,1,2,3,4,5,6].map(i=>P(`M${118+i*13} 312L${20+i*44-12} 400H${20+i*44+16}L${126+i*13} 312Z`,'#fff')).join('')+[[62,340,'#ffe14a'],[140,352,'#25d0e6'],[232,338,'#ff5d8f']].map(([x,y,f],i)=>`<g${i===1?' class="bob"':''}>`+P(`M${x-26} ${y}Q${x} ${y-36} ${x+26} ${y}Z`,f)+P(`M${x} ${y}V${y+20}`,'','#1f0a33',3)+R(x-9,y+4,18,24,'#1f0a33',7)+'</g>').join(''),
+'0107':()=>C(214,236,50,'#ffe26b')+P('M0 256H320V400H0Z','#0b7f8e')+P('M178 268H250M190 282H240M200 296H230','','#ffd76a',5)+P('M18 258C40 232 66 220 96 218C128 218 142 236 158 258Z','#134058')+R(88,170,12,52,'#134058')+R(80,162,28,12,'#134058',3)+C(94,158,6,'#ffe26b')+P('M0 318Q40 304 80 318T160 318T240 318T320 318V400H0Z','#0a5f72')+P('M0 346H320V400H0Z','#ffcf8a')+P('M0 372H320M0 388H320','','#7a4a34',5)+[0,1,2,3,4,5,6,7,8].map(i=>R(i*40-6,366,9,30,'#94583b')).join('')+G('translate(266 0)',R(-4,262,8,110,'#23263b')+P('M-26 262 26 288M26 262-26 288','','#ffd400',9)+`<g class="bob">${C(-15,306,9,'#e5334b')+C(15,306,9,'#e5334b')}</g>`+R(-15,303,30,6,'#23263b')),
+'0108':()=>P('M0 330H320V400H0Z','#e8622c')+G('translate(92 0)',P('M-62 338 40 318M-40 318 58 338','','#6b3315',14)+`<g class="bob">${P('M0 328C-52 326-56 278-34 250C-30 268-20 270-16 264C-24 230-2 204 8 186C10 214 30 222 34 244C38 240 40 234 40 228C62 262 52 326 0 328Z','#ff4b2e')+P('M2 326C-26 324-28 296-14 280C-10 290-4 290-2 284C-4 266 4 256 10 248C12 266 26 272 28 292C28 312 20 326 2 326Z','#ffb21c')}</g>`)+G('translate(222 292) rotate(8)',R(-48,-66,96,118,'#12645f',7)+R(-48,-66,20,118,'#0b4643',7)+[0,1,2,3,4,5].map(i=>C(-44,-54+i*19,4,'#ffe9a8')).join('')+R(-14,-42,46,28,'#fff',4)+P('M-6-32H24M-6-24H14','','#12645f',3))+G('translate(278 330)',P('M-20 40V6L-10-4V-14H10V-4L20 6V40Z','#2f55d4')+R(-13,-24,26,11,'#23263b',3)+R(-13,14,26,14,'#fff',3)),
+'0109':()=>P('M0 352H320V400H0Z','#037866')+P('M18 196H302M40 196V366M280 196V366M24 366H56M264 366H296','','#063b34',7)+[[62,'#ff5d5d',0],[104,'#ffd23f',1],[148,'#3a4ed0',2],[194,'#ff9ccb',0],[240,'#f7f3e8',1]].map(([x,f,t],i)=>`<g${i%2?' class="bob"':''}>`+P(`M${x} 196q9-12 0-15M${x} 196V208L${x-19} 220M${x} 208 ${x+19} 220`,'','#063b34',3)+(t===2?P(`M${x-22} 218H${x+22}L${x+26} 336H${x+5}L${x} 256L${x-5} 336H${x-26}Z`,f)+P(`M${x-22} 230H${x+22}`,'','#ffd23f',3):P(`M${x-13} 214Q${x} 226 ${x+13} 214L${x+32} 230L${x+24} 254L${x+18} 250V${t?322:300}H${x-18}V250L${x-24} 254L${x-32} 230Z`,f)+(t?P(`M${x} 224V322`,'','#063b34',2.5)+C(x+6,250,2.4,'#063b34')+C(x+6,272,2.4,'#063b34')+C(x+6,294,2.4,'#063b34'):P(`M${x-17} 262H${x+17}M${x-17} 276H${x+17}`,'','#fff',5)))+'</g>').join('')+G('translate(160 372)',P('M-34 8Q-34-12-18-12L-6-4Q14 0 32 4Q38 6 38 14H-34Z','#fff')+P('M-34 14H38','','#ff5d5d',5)),
+'0110':()=>C(254,226,42,'#ff8b4a')+P('M0 300V262H36V244H78V268H112V252H150V300ZM196 300V258H236V270H276V248H320V300Z','#4b86cf')+P('M0 296H320V400H0Z','#2d5ea6')+P('M0 372H320M0 386H320','','#17386e',4)+P('M0 214H320','','#17386e',2)+P('M96 236 112 214 128 236','','#17386e',3)+R(18,236,200,120,'#ffd23f',16)+R(18,308,200,14,'#e5334b')+[30,78,126].map(x=>R(x,254,38,38,'#e9f7ff',6)).join('')+R(176,254,32,60,'#e9f7ff',6)+C(52,358,13,'#17274a')+C(90,358,13,'#17274a')+C(150,358,13,'#17274a')+C(188,358,13,'#17274a')+C(210,336,5,'#fff')+`<g class="bob">${cat(268,328,1.25)}</g>`,
+'0111':()=>snow(24,'#8d95ff',118,240)+P('M112 400V196H132V178H146V196H172V178H186V196H206V400Z','#4550c8')+P('M118 206H200V330H118Z','#ff4f8b')+P('M118 262Q140 220 160 256T200 240V330H118Z','#ffb21c')+P('M118 300Q142 270 166 296T200 288V330H118Z','#19d3c5')+P('M0 400V258L70 244V400ZM320 400V252L246 240V400Z','#0e1038')+[[20,278,'#ffd23f','#c33'],[20,322,'#ff4f8b','#fff'],[272,272,'#19d3c5','#fff'],[272,318,'#ffd23f','#c33']].map(([x,y,f])=>R(x,y,34,32,f,5)+P(`M${x+8} ${y+12}h18M${x+8} ${y+21}h12`,'','#0e1038',3)).join('')+P('M66 256Q160 300 250 250','','#0b0c2a',3)+[[88,268],[124,280],[160,284],[196,278],[230,262]].map(([x,y],i)=>`<g${i%2?' class="bob"':''}>${P(`M${x-13} ${y+17}a13 16 0 1 0 26 0a13 16 0 1 0-26 0`,'#ff3b3b')+R(x-7,y-2,14,5,'#0b0c2a',1)+R(x-7,y+31,14,5,'#0b0c2a',1)+P(`M${x-11} ${y+12}h22M${x-11} ${y+22}h22`,'','#ffb3a0',1.6)}</g>`).join('')+P('M0 400 100 344H220L320 400Z','#2a2f86'),
+'0112':()=>`<g class="spin">${C(214,262,78,'none')}<circle cx="214" cy="262" r="76" fill="none" stroke="#fff" stroke-width="6"/><circle cx="214" cy="262" r="56" fill="none" stroke="#a9b9ff" stroke-width="3"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,x=214+76*Math.cos(a),y=262+76*Math.sin(a);return P(`M214 262L${x} ${y}`,'','#a9b9ff',3)+C(x,y,12,['#ff5d5d','#ffd23f','#19d3c5','#ff9ccb'][i%4])}).join('')}</g>`+C(214,262,10,'#ffd23f')+P('M214 262 184 372M214 262 244 372','','#fff',7)+R(0,268,58,132,'#1d2d95')+win(8,282,4,8,'#ffd98a')+P('M0 268h58v8q-10 8-18 0t-18 0t-22 2Z','#fff')+R(66,236,50,164,'#2538b5')+win(73,250,3,10,'#ffd98a')+P('M66 236h50v8q-10 9-18 0t-14 0t-18 2Z','#fff')+P('M0 362Q70 340 150 358T320 350V400H0Z','#fff')+G('translate(136 346)',C(0,14,21,'#eef3ff')+C(0,-14,15,'#fff')+C(-5,-17,2,'#23263b')+C(5,-17,2,'#23263b')+P('M0-13 11-10 0-9Z','#ff7a1a')+P('M-13-3H13M9-2V11','','#e5334b',6))+snow(34,'#fff',130,360),
+'0113':()=>P('M0 400V262L84 176L142 236L206 158L320 278V400Z','#7fb8f0')+P('M84 176 60 201 78 210 90 200 106 212 112 205ZM206 158 176 195 198 206 212 192 232 206 243 197Z','#fff')+P('M0 306Q120 260 320 352V400H0Z','#fff')+P('M186 330Q128 300 92 332T0 356M196 338Q136 312 100 344T0 372','','#b9d8f5',4)+[[30,292,1],[284,322,1.15],[58,302,.75],[252,318,.7]].map(([x,y,s])=>G(`translate(${x} ${y}) scale(${s})`,P('M0-54 20-22H10L26 4H-26L-10-22H-20Z','#0f6b5b')+R(-4,4,8,12,'#6b4327')+P('M0-54 9-40-9-40Z','#fff'))).join('')+`<g class="bob">${G('translate(192 312) rotate(20)',P('M-44 24H40Q50 24 52 14','','#23263b',6)+P('M-14 20-4 2 12-4-2-24','','#23263b',10)+P('M-4-22 16-34','','#ff3b4e',19)+C(27,-46,11,'#ffd23f')+R(24,-50,15,6,'#23263b',3)+P('M12-28 30-18 26 14','','#ff3b4e',7)+P('M30-18-22-2','','#6c7893',3))}</g>`+snow(16,'#9ccaf5',118,250),
+'0114':()=>P('M0 236 40 214H132L166 236V320H0Z','#8a4b36')+P('M0 236 40 214H132L166 236Z','#4a2636')+R(18,254,24,34,'#ffc45c',3)+R(66,254,24,34,'#ffc45c',3)+R(114,254,24,34,'#ffc45c',3)+P('M176 246 208 228H292L320 244V320H176Z','#6d3a34')+P('M176 246 208 228H292L320 244Z','#3a2036')+R(200,262,20,28,'#ffc45c',3)+R(248,262,20,28,'#ffc45c',3)+P('M40 214H132L128 207Q84 201 44 207ZM208 228H292L288 221Q250 216 212 221Z','#fff')+P('M0 316H320V400H0Z','#0a2f78')+[30,78,126,210,258].map(x=>R(x-10,324,20,40,'#ffc45c',8)).join('')+P('M0 340H320M0 360H320M0 380H320','','#0a2f78',7)+[...Array(17)].map((_,i)=>C(i*20,316+(i%2?4:0),5,'#4fd8ff')).join('')+G('translate(284 0)',R(-4,268,8,132,'#0b1433')+P('M-14 238H14L9 268H-9Z','#ffe08a')+P('M-17 238 0 222 17 238Z','#0b1433'))+P('M0 400V388Q90 374 190 390T320 382V400Z','#fff')+snow(30,'#fff',120,380),
+'0115':()=>P('M0 300 50 226 96 268 158 200 224 270 272 222 320 284V400H0Z','#d23f1d')+[60,250,300].map((x,i)=>`<g class="${i%2?'bob':''}">${P(`M${x} 250q-16-18 0-34t0-34t0-30`,'','#fff',9)}</g>`).join('')+G('translate(160 312)',P('M-56 26C-64-34-34-58 0-58S64-34 56 26Z','#2c6be0')+P('M-34-46-44-80-16-54ZM34-46 44-80 16-54Z','#ffd23f')+P('M-44-42Q0-76 44-42L36-34Q0-58-36-34Z','#1c2350')+R(-28,-70,56,17,'#fff',7)+C(-20,-14,9,'#fff')+C(20,-14,9,'#fff')+P('M-27-14Q-20-20-13-14M13-14Q20-20 27-14','','#1c2350',3.500)+P('M-20 8Q0 24 20 8Z','#7a1022')+P('M-15 10-11 1-7 12ZM15 10 11 1 7 12Z','#fff')+C(-36,2,7,'#ff8fa8')+C(36,2,7,'#ff8fa8'))+P('M0 336Q40 322 80 336T160 336T240 336T320 336V400H0Z','#bfeee6')+P('M0 364Q40 350 80 364T160 364T240 364T320 364V400H0Z','#8adccf'),
+'0116':()=>C(70,214,32,'#fff4c2')+`<g class="bob">${G('translate(196 214) rotate(-14)',P('M-84 6Q-78-14-50-14H56Q88-12 92 4Q80 18 52 18H-54Q-78 18-84 6Z','#fff')+P('M-80 0-98-38H-78L-52-12Z','#e5334b')+P('M-14 8-46 58H-22L30 10ZM0-12-16-42H2L30-14Z','#7a5af0')+[-34,-16,2,20,38].map(x=>C(x,-2,4,'#2b1766')).join('')+P('M70-8 84-3H70Z','#2b1766'))}</g>`+P('M0 292Q90 262 176 286T320 276V400H0Z','#fff')+[[60,384,1.200],[96,366,1.1],[92,344,1],[126,330,.9],[126,312,.8],[154,304,.7]].map(([x,y,s])=>G(`translate(${x} ${y}) scale(${s}) rotate(28)`,`<ellipse cx="0" cy="-5" rx="7" ry="10" fill="#b7a5f2"/><ellipse cx="0" cy="11" rx="5.500" ry="6" fill="#b7a5f2"/>`)).join('')+snow(22,'#fff',110,290)};
+const S=[['#3f2a9c','#ffe95e'],['#ff7aa5','#2a0a3a'],['#ff9550','#3b1030'],['#ffd23f','#3b1d0a'],['#1fc4a8','#042f29'],['#8fd0ff','#0e2b57'],['#262b80','#ffd7e6'],['#3d57e6','#ffffff'],['#dff0ff','#b3142f'],['#1258ad','#ffffff'],['#ff8052','#3b0d05'],['#cdbdff','#2b1766']];
 const D=[
-['T','도쿄','1/5~1/11'],
-['0105','1/5','화','간다묘진, 간다 옛 거리','저녁은 아귀 전골과 마루노우치 조명','akihabara',[
- ['오후','간다묘진','새해 첫 업무를 시작한 회사들이 단체로 참배하러 와서 정월 분위기가 나요. 경내는 무료예요.','akihabara'],
- ['간식','다케무라 단팥죽','간다의 옛 과자집이에요. 1/5에 여는지는 확인하지 못했어요.','kanda'],
- ['17:00','이세겐 아귀 전골','저녁 17:00~21:00, 월요일 휴무예요. 1/5 영업은 확인하지 못했으니 먼저 전화하세요. 03-3251-1229','kanda'],
- ['밤','마루노우치 조명 거리','23:00까지 켜져 있어요. 무료예요.','marunouchi']]],
-['0106','1/6','수','후카가와 칠복신, 기요스미','저녁은 신주쿠 역 도시락 대회','kiyosumi',[
- ['오전','후카가와 칠복신 걷기','1/7까지만 하던 해가 있어서 1/6에 도는 편이 안전해요. 올해 날짜는 확인 필요예요.','kiyosumi'],
- ['낮','기요스미 정원','9:00~17:00, 입장은 16:30까지. 150엔이에요.','kiyosumi'],
- ['오후','스모크북스','헌책방이에요. 11:00~17:00이고 중간에 쉬는 시간이 있어요.','kiyosumi'],
- ['저녁','게이오백화점 역 도시락 대회','1/6이 첫날이에요. 20:00까지 해요.','nishishinjuku']]],
-['0107','1/7','목','기타카마쿠라, 가마쿠라, 에노시마','노을 보고 「쇼난의 보석」 조명','kamakura',[
- ['아침','엔가쿠지','기타카마쿠라역에서 시작해요. 8:30~16:00, 500엔이에요.','kamakura'],
- ['낮','쓰루가오카하치만구와 가마쿠라 대불','대불은 17:00까지, 300엔이에요.','kamakura'],
- ['16:43','에노시마에서 해넘이','16시쯤 섬에 닿으면 넉넉해요.','enoshima'],
- ['17:00','쇼난의 보석 조명','평일은 17:00~20:00, 500엔이에요.','enoshima']],
- '흐리면 1/9와 바꾸세요. 그러면 1/9에만 열리는 오에도 골동품 시장은 못 봐요.'],
-['0108','1/8','금','야나카, 네즈, 불 축제','저녁은 구라마에 증류소 바와 목욕탕','yanaka',[
- ['오전','야나카 골목과 카야바 커피','오래된 집을 고친 찻집이에요. 월요일만 쉬어요.','yanaka'],
- ['오전','네즈 신사','붉은 문이 줄지어 있어요. 6:00~17:00, 무료예요.','nezu'],
- ['13:00','도리고에 신사 불 축제 「돈도야키」','13:00~14:00쯤이에요. 시작 시각은 가기 전에 한 번 더 확인하세요.','asakusabashi'],
- ['오후','카키모리','노트와 잉크를 고르는 문구점이에요. 11:00~18:00, 노트 주문은 17:30까지예요.','kuramae'],
- ['18:00','도쿄 리버사이드 증류소 바','바는 18:00~23:00이에요.','kuramae'],
- ['밤','다이코쿠유','노천탕이 있는 동네 목욕탕이에요. 600엔이고 밤새 열어요.','oshiage']]],
-['0109','1/9','토','오에도 골동품 시장, 니시오기','저녁은 고엔지 헌옷, 레코드, 목욕','yurakucho',[
- ['9:00','오에도 골동품 시장','9:00~16:00, 무료예요. 비가 오면 취소돼요.','yurakucho'],
- ['오후','니시오기쿠보 골동품 거리','작은 가게들이 역 둘레에 흩어져 있어요.','nishiogi'],
- ['저녁','고엔지 헌옷과 레코드','가게는 대개 낮부터 저녁까지 열어요.','koenji'],
- ['밤','고스기유','600엔이에요. 토요일은 아침 8:00부터 열어요.','koenji']],
- '지브리 미술관 표가 있으면 오후를 기치조지로 바꾸세요. 현장 판매는 없어요.','kichijoji'],
-['0110','1/10','일','시모키타자와, 고토쿠지','저녁은 산겐자야에서 노을','shimokita',[
- ['11:00','시모키타자와','헌옷 가게와 옛 선로 자리 산책길이에요.','shimokita'],
- ['14:00','고토쿠지','고양이 인형을 사려면 사무소가 닫는 15:00 전에 가세요.','gotokuji'],
- ['오후','세타가야선 전차','두 칸짜리 전차를 타고 산겐자야로 가요.','sangenjaya'],
- ['16:45','캐럿타워에서 해넘이','무료 전망 로비예요. 16:30까지 올라가세요. 맑으면 후지산도 보여요.','sangenjaya']]],
-['0111','1/11','월·공휴일','부도칸 무도 행사, 진보초','저녁은 쓰키시마 몬자','kudan',[
- ['12:00','부도칸 가가미비라키와 첫 수련','떡을 나누고 무도 시범을 보이는 새해 행사예요. 무료예요.','kudan'],
- ['오후','진보초 헌책방과 오차노미즈 악기점','공휴일에 쉬는 헌책방도 있어요.','jimbocho'],
- ['저녁','쓰키시마 몬자 거리','공휴일 영업은 가게마다 달라요.','tsukishima']],
- '스모 표가 있으면 오후를 료고쿠로 바꾸세요. 12/28에 공식 영어 사이트는 매진이었어요.','ryogoku'],
-['S','삿포로','1/12~1/16'],
-['0112','1/12','화','삿포로 도착, 시내 걷기','저녁은 징기스칸과 재즈','akarenga',[
- ['오후','삿포로 시계탑','17:10까지, 입장은 17:00까지. 350엔이에요.','akarenga'],
- ['해 질 녘','TV타워','22:00까지, 1,200엔이에요.','odori'],
- ['17:00','징기스칸 다루마 본점','예약을 안 받아요. 문 여는 17:00에 맞춰 가세요.','susukino'],
- ['19:30','디밥 재즈 클럽 공연','19:00에 문을 열어요. 예약하면 3,100엔, 당일은 3,600엔이에요.','nishi11']],
- '내일 스키장에 가려면 오늘 17:00까지 스키버스를 왕복으로 예약하세요.'],
-['0113','1/13','수','삿포로 국제스키장','저녁은 시내 목욕과 스스키노','kokusai',[
- ['아침','스키버스','시내에서 편도 2,200엔이에요. 전날 17:00까지 예약해요.','kokusai'],
- ['9:00','국제스키장','17:00까지 해요. 1일권은 인터넷 6,700엔, 창구 7,000엔이에요.','kokusai'],
- ['저녁','도카쿄에서 목욕','24:00까지, 2,750엔이에요. 21:00 뒤에는 1,980엔이에요.','minami7'],
- ['밤','스스키노에서 늦은 저녁','지하철은 밤 12시 10분대에 끝나요.','susukino']],
- '스키 뒤에 호헤이쿄 온천까지 가면 돌아오는 막차(17:00)를 놓쳐요. 그래서 시내 목욕으로 잡았어요.'],
-['0114','1/14','목','오타루 운하와 유리 거리','저녁은 모이와산 야경','unga',[
- ['낮','사카이마치 거리','미나미오타루역에서 내려 유리 가게와 오르골당을 지나요. 열차는 편도 800엔이에요.','sakaimachi'],
- ['16:30','오타루 운하 푸른 조명','해가 16:23쯤 져요. 조명은 22:30까지예요.','unga'],
- ['밤','모이와산 야경','올라가는 마지막 로프웨이는 21:30, 왕복 2,100엔이에요. 눈보라가 치면 멈춰요.','fushimi']]],
-['0115','1/15','금','노보리베쓰 온천','저녁은 스스키노 재즈 찻집','noboribetsu',[
- ['9:20','직행버스 출발','11:05에 닿아요. 편도 3,800엔이고 인터넷 예약만 돼요.','noboribetsu'],
- ['11:05','지고쿠다니 산책','유황 연기가 솟는 골짜기예요. 무료이고 길이 얼어 미끄러워요.','noboribetsu'],
- ['낮','다이이치 다키모토칸 목욕','9:00부터 열어요. 2,500엔에 수건이 들어 있어요.','noboribetsu'],
- ['13:35','돌아오는 버스','하루 한 대뿐이에요. 15:20에 삿포로역 앞에 닿아요.','noboribetsu'],
- ['저녁','재즈 킷사 보사','레코드를 트는 찻집이에요. 다음 날 1:00까지 열어요.','susukino']],
- '더 오래 있고 싶으면 특급열차가 있어요. 노보리베쓰 17:05 출발, 삿포로 18:23 도착이에요.'],
-['0116','1/16','토','니조시장 아침, 공항으로','','nijo',[
- ['7:00','니조시장에서 해산물 아침','가게마다 여는 시간이 달라요.','nijo'],
- ['오전','신치토세 공항으로','삿포로역에서 쾌속 열차로 37분, 1,230엔이에요. 비행기 2시간 전에 닿게 가고, 눈이 오면 더 일찍 나서세요.','chitose']]]
+['0105','화','짐 던지고 오락실로',[
+ ['akihabara',[['오후','빅 레코드 아키바','중고 LP가 980엔부터예요. 10:00~22:00.'],['','기고 3호관 레트로지','오토바이에 올라타는 옛 게임이 있는 오락실이에요. 10:00~23:30.'],['','가챠폰 회관','뽑기 기계만 가득해요. 100엔 동전을 챙기세요. 20:00까지.']]]],
+ ['16:41','간다강 옆을 걸으며 첫 노을','만세이바시의 붉은 벽돌 고가까지 걸어요. 이 고가 아래에도 겨울 조명이 켜져요.','kanda'],[
+ ['kanda',[['17:00','선술집 미마스야','1905년에 연 술집이고 건물도 옛 모습 그대로예요. 22:20까지. 새해 첫 영업일은 확인하고 가세요.']]],
+ ['marunouchi',[['밤','금빛 가로수 길','도쿄역에서 유라쿠초까지 이어져요. 23:00까지, 무료예요.']]]],
+ '오락실에서 진 사람이 뽑기 쏘기'],
+['0106','수','구경만 하려고 했는데',[
+ ['harajuku',[['11:00','디자인 페스타 갤러리','벽화로 덮인 낡은 아파트예요. 방마다 다른 작가가 있어요. 새해 첫 개관일은 확인 필요해요.'],['점심 뒤','캣 스트리트','옷 가게와 구제점이 이어진 골목이에요. 시부야까지 걸어요.']]],
+ ['shibuyaeki',[['14:00','패션 잡지 60년 전시','옛 표지 1,000점쯤을 무료로 봐요. 20:00까지. 무료 회원 가입을 미리 해 두면 편해요.']]]],
+ ['16:42','시부야 스카이 옥상에서','229m 옥상이에요. 15:40쯤 올라가면 낮, 노을, 야경을 한 번에 봐요. 예매 3,400엔.','shibuyaeki'],[
+ ['shibuyaeki',[['저녁','타워레코드','건물 한 채가 전부 음반이에요. 22:00까지.'],['18:00','논베이요코초','열 명이면 꽉 차는 작은 술집이 붙은 골목이에요. 앉기 전에 자릿값을 물어보세요.']]],
+ ['ebisu',[['밤','에비스 샹들리에와 무료 야경','광장의 큰 샹들리에를 보고 38층에 올라가요. 전망은 23:30까지, 무료예요.']]]],
+ '갤러리에서 제일 이상한 방 찾기'],
+['0107','목','바다 보러 가자',[
+ ['kamakura',[['9:30','이와타 커피점','30분 걸려 굽는 두꺼운 핫케이크로 아침을 먹어요.'],['','에노덴 하루권','1/11까지는 표에 새해 제비가 찍혀 나와요. 800엔.']]],
+ ['enoshima',[['낮','「슬램덩크」 건널목','가마쿠라고코마에역 바로 앞이에요. 차도와 선로에는 서지 마세요.'],['13:00','기쇼쿠야 시라스 덮밥','15:00까지예요. 1월에는 생시라스가 없으니 데친 것으로 시키세요.']]]],
+ ['16:42','지고가후치 바위에 앉아서','섬 끝의 넓은 바위예요. 맑으면 정면에 후지산이 떠요. 파도가 세면 가지 마세요.','enoshima'],[
+ ['enoshima',[['17:00','쇼난의 보석','섬 꼭대기 정원이 통째로 빛나요. 20:00까지, 500엔.'],['','에노시마 시캔들','조명을 위에서 내려다보는 전망 등대예요. 마지막 입장 19:30, 800엔.']]]],
+ '에노덴 표에서 대길 뽑기','흐리면 1/9와 통째로 바꾸세요. 그러면 골동품 시장은 못 봐요.'],
+['0108','금','하나뿐인 것 만들기',[
+ ['kuramae',[['9:30','선데 아파트','60년 넘은 좁은 빌딩 카페예요. 2층에 빈티지 컵과 잡화가 있어요.'],['11:00','카키모리','종이와 표지를 골라 내 노트를 만들어요. 먼저 맡기고 동네를 도세요.'],['12:00','소라토치','향료를 섞어 나만의 향 스프레이를 만들어요. 4,000엔부터.']]],
+ ['asakusabashi',[['13:00','도리고에 신사 불 축제','새해 장식을 태우고 그 불에 떡을 구워요. 12:30까지 가면 앞자리예요. 시각은 전날 확인하세요.']]]],
+ ['16:43','스미다강 산책길에서','다 만든 노트를 찾아 강가로 나가요. 북쪽으로 스카이트리가 보여요.','kuramae'],[
+ ['kuramae',[['18:00','도쿄 리버사이드 증류소 바','버려질 뻔한 재료로 진을 만드는 곳이에요. 23:00까지.']]],
+ ['bakurocho',[['밤','시탄 바 라운지','호스텔 지하의 넓은 바예요. 주말 밤에는 디제이가 음악을 틀기도 해요. 24:00까지.']]]],
+ '서로에게 어울리는 향 만들어 주기'],
+['0109','토','헌옷 산에 파묻히기',[
+ ['yurakucho',[['9:00','오에도 골동품 시장','옛 간판, 장난감, 그릇이 광장에 깔려요. 좋은 건 아침에 나가요. 비가 오면 취소돼요.']]],
+ ['koenji',[['13:00','솟쿄','낡은 아파트 안의 빈티지 가게예요. 5,000~3만 엔쯤이에요.'],['','히간','무늬가 화려한 옷만 모았어요. 20:00까지.'],['','선트랩','1930~60년대 미국 옷이에요. 구경만 해도 박물관 같아요.']]]],
+ ['16:44','고엔지 상점가 골목에서','쇼핑백을 들고 어디든 앉아요. 가게 불이 하나씩 켜지는 시간이에요.','koenji'],[
+ ['koenji',[['18:00','고스기유','1933년에 지은 동네 목욕탕이에요. 600엔.'],['20:00','블루 온 벨벳','옛날 일본 노래를 레코드로 틀어 줘요. 종이에 제목을 적어 내면 신청곡이 나와요.']]]],
+ '5,000엔으로 위아래 한 벌 맞추기','지브리 미술관 표가 있으면 오후를 <a href="../tokyo/#kichijoji">기치조지</a>에서 보내세요. 고엔지에서 가까워요.'],
+['0110','일','느린 전차를 타고',[
+ ['shimokita',[['11:00','시티 컨트리 시티','음악가가 차린 레코드 가게 겸 카페예요. 낡은 건물 4층까지 걸어 올라가요.'],['','플라밍고','바지가 2,800엔쯤부터인 헌옷 가게예요. 11:00~21:00.'],['','일기 가게 쓰키히','남의 하루가 담긴 일기책만 팔아요. 19:00까지.']]],
+ ['gotokuji',[['14:00','고토쿠지','고양이 인형이 빼곡히 줄지어 앉아 있어요. 인형은 15:00까지만 팔아요.']]]],
+ ['16:45','캐럿타워 26층에서','두 칸짜리 세타가야선을 타고 와서 16:20쯤 올라가요. 무료예요. 맑으면 후지산도 보여요.','sangenjaya'],[
+ ['sangenjaya',[['저녁','고젠유','신사처럼 큰 지붕을 올린 목욕탕이에요. 24:00까지. 새해 첫 영업일은 확인하세요.'],['밤','바 치엘로','작은 아치문 안에 숨은 바예요. 2층은 진 칵테일이에요.']]]],
+ '나랑 닮은 고양이 찾기'],
+['0111','월·공휴일','도쿄의 마지막 밤',[
+ ['kudan',[['12:00','부도칸 새해 무도 행사','갑옷 차림의 의식과 무도 시범을 봐요. 무료예요.']]],
+ ['jimbocho',[['14:00','마그니프','1970~90년대 패션 잡지를 파는 헌책방이에요. 18:00까지. 공휴일 영업은 확인 필요해요.']]]],
+ ['16:46','도쿄도청 전망실에서','해 지기 30분 전에 올라가세요. 무료예요. 이날은 남쪽과 북쪽을 다 열어요.','nishishinjuku'],[
+ ['nishishinjuku',[['17:30','도청 벽 영상 쇼','건물 전체가 화면이 돼요. 30분마다, 무료예요.'],['18:30','역 도시락 대회','전국 도시락 350종이 게이오백화점에 모여요. 20:00까지.']]],
+ ['kabukicho',[['밤','골든가이','몇 명만 앉는 술집이 다닥다닥 붙은 골목이에요. 자릿값은 보통 500~1,500엔.']]]],
+ '골든가이에서 간판만 보고 가게 고르기','스모 표가 있으면 낮을 <a href="../tokyo/#ryogoku">료고쿠</a>에서 보내세요. 내일은 아침 일찍 움직이니 막차 전에 들어가요.'],
+['0112','화','눈의 도시에 도착',[
+ ['tanuki',[['오후','백 인 더 데이즈','주인이 미국에서 사 온 데님과 작업복이에요. 20:00까지.'],['','다누키코지 7초메','낡은 지붕 아래 레코드 가게와 빈티지 가게가 숨어 있어요.']]]],
+ ['16:20','JR타워 38층에서','눈 덮인 도시에 불이 켜져요. 740엔. 눈이 많이 오면 안 보이니 하늘을 보고 올라가세요.','sapporoeki'],[
+ ['susukino',[['17:30','징기스칸 다루마 본점','예약을 안 받아서 줄을 서요. 새벽 5:00까지 해요.'],['밤','관람차 노리아','빌딩 옥상에서 도는 관람차예요. 23:00까지. 한 바퀴 1,000엔, 두 바퀴 1,100엔.']]],
+ ['odori',[['마무리','파르페 사토','삿포로는 술 마신 뒤에 파르페를 먹어요. 24:00까지.']]]],
+ '눈사람 만들고 이름 붙이기','내일 탈 스키버스를 17:00까지 예약하세요. 재즈가 듣고 싶으면 <a href="../sapporo/#nishi11">쿠 라이브 스폿</a>에서 19:30에 공연이 있어요. 예약 3,100엔.'],
+['0113','수','하루 종일 스키',[
+ ['kokusai',[['아침','스키버스','시내에서 타요. 편도 2,200엔이에요.'],['9:00','삿포로 국제스키장','리프트 1일권은 인터넷 6,700엔, 창구 7,000엔이에요. 17:00까지.']]]],
+ ['16:21','돌아오는 버스 창가에서','시내로 가는 버스는 15:50부터 17:40 사이에 있어요. 다들 잠들어 있을 시간이에요.','kokusai'],[
+ ['tanuki',[['19:00','수프카레 트레저','언 몸을 녹이는 매콤한 국물이에요. 21:00까지. 부정기 휴무예요.']]],
+ ['minami7',[['21:00','도카쿄','도심 온천이에요. 이 시간부터 1,980엔이고 수건도 줘요. 24:00까지. 문신이 있으면 못 들어가요.']]]],
+ '제일 많이 넘어진 사람이 수프카레 사기','힘이 남으면 <a href="../sapporo/#tanuki">프레셔스 홀</a>에 가 보세요. 디제이 음악을 듣는 지하 클럽이고, 이날은 20:00~2:00, 1,500엔이에요.'],
+['0114','목','운하에 파란 불이 켜지면',[
+ ['sakaimachi',[['10:30','오르골 만들기 유공방','곡과 유리 장식을 골라 붙여요. 4,000엔부터, 말리는 시간까지 1~2시간이에요.'],['13:00','기타이치 홀','석유램프만 켠 돌창고 찻집이에요. 주문은 17:00까지.']]],
+ ['otarueki',[['15:00','후나미자카','길 끝에 항구가 걸리는 언덕이에요. 영화 「러브레터」 촬영지로 알려져 있어요. 길이 얼면 아주 미끄러워요.']]]],
+ ['16:23','오타루 운하에서','해가 지면 파란 전구가 켜져요. 20분쯤 뒤, 하늘에 남색이 남았을 때가 제일 예뻐요.','unga'],[
+ ['unga',[['17:00','닛카 바 리타','운하 앞 골목의 작은 위스키 바예요. 자리가 적으니 문 열 때 가세요. 22:00까지.']]],
+ ['fushimi',[['20:30','모이와산 야경','삿포로로 돌아와서 올라가요. 마지막 로프웨이 21:30, 왕복 2,100엔. 눈보라가 치면 멈춰요.']]]],
+ '오르골 노래 서로 골라 주기','오타루까지 열차는 편도 800엔이에요. 피곤하면 모이와산은 빼세요.'],
+['0115','금','지옥에서 목욕하기',[
+ ['noboribetsu',[['9:20','직행버스','11:05에 닿아요. 편도 3,800엔이고 인터넷 예약만 받아요.'],['11:05','지고쿠다니','이름이 「지옥 계곡」이에요. 땅에서 유황 연기가 솟아요.'],['12:00','다이이치 다키모토칸','욕조가 35개예요. 창밖이 바로 지옥 계곡이에요. 2,500엔, 수건 포함.'],['13:35','돌아오는 버스','하루 한 대예요. 놓치지 마세요. 15:20에 삿포로에 닿아요.']]]],
+ ['16:24','오도리 공원 눈길에서','16:30이 되면 큰길 가로수에 불이 켜져요. 22:00까지, 무료예요.','odori'],[
+ ['nishi11',[['17:00','다케차스 레코드','맨션 방 하나가 통째로 레코드 가게예요. 501호를 호출하세요. 19:00까지.'],['19:30','디밥 재즈 클럽','미국 색소폰 연주자가 하루만 와요. 2,800엔, 음료는 따로예요.']]],
+ ['susukino',[['밤','바 야마자키','1958년에 연 바예요. 「삿포로」라는 칵테일을 시켜 보세요. 자릿세 1,200엔.']]]],
+ '온천 마을에서 도깨비 몇 마리인지 세기'],
+['0116','토','눈 밟고 집으로',[
+ ['nijo',[['7:00','간소 다루마켄','시장 골목의 옛날식 라멘으로 아침을 먹어요.'],['','니조시장','게와 말린 해산물을 구경해요. 30분이면 다 돌아요.']]],
+ ['chitose',[['오전','신치토세 공항','삿포로역에서 쾌속 열차로 37분, 1,230엔이에요. 눈이 오면 더 일찍 나서세요.']]]],
+ null,[],'주머니에 남은 동전 다 쓰기']
 ];
-const HN={akihabara:'아키하바라',kanda:'간다 스다초',marunouchi:'마루노우치',kiyosumi:'기요스미시라카와',nishishinjuku:'니시신주쿠',kamakura:'가마쿠라',enoshima:'에노시마',yanaka:'야나카',nezu:'네즈',asakusabashi:'아사쿠사바시',kuramae:'구라마에',oshiage:'오시아게',yurakucho:'유라쿠초',nishiogi:'니시오기쿠보',koenji:'고엔지',kichijoji:'기치조지',shimokita:'시모키타자와',gotokuji:'고토쿠지',sangenjaya:'산겐자야',kudan:'구단시타',jimbocho:'진보초',tsukishima:'쓰키시마',ryogoku:'료고쿠',akarenga:'시계탑',odori:'오도리 공원',susukino:'스스키노',nishi11:'니시11초메',kokusai:'국제스키장',minami7:'스스키노 남쪽',sakaimachi:'사카이마치',unga:'오타루 운하',fushimi:'모이와산',noboribetsu:'노보리베쓰',nijo:'니조시장',chitose:'신치토세 공항'};
-const im=(q,h)=>h==='kamakura'||h==='enoshima'?`<i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${h==='kamakura'?'M3 5c6 2 12 2 18 0M5 10h14M7 6.500V21M17 6.500V21M12 6.500V10':'M2 9c3-3 5-3 7 0s5 3 7 0 4-3 6-1M2 16c3-3 5-3 7 0s5 3 7 0 4-3 6-1'}"/></svg></i>`:`<img src="../${q}/thumb/${h}.jpg" alt="" loading="lazy">`;
-let c='T',city='tokyo',o='';
-for(const d of D){if(d.length===3){c=d[0];city=c==='T'?'tokyo':'sapporo';o+=`<h2>${d[1]}<small>${d[2]}</small></h2>`;continue}
- const[k,m,w,t,e,p,L,n,x]=d,hs=[...new Set([...L.map(l=>l[3]),...(x?[x]:[])])];
- o+=`<details id="d${k}" class="${c}${/토|일/.test(w)&&!/요일/.test(w)?' hol':''}"><summary><div class="day">${m}<small>${w.replace('·','<br>')}</small></div><div><b>${t}</b>${e?`<span>${e}</span>`:''}</div>${im(city,p)}</summary><div class="in"><ol>${L.map(l=>`<li><i>${l[0]}</i><div><b>${l[1]}</b><p>${l[2]}</p></div></li>`).join('')}</ol>${n?`<p class="nt">${n}</p>`:''}<p class="mh">누르면 지도에서 그 동네가 열려요</p><div class="mp">${hs.map(h=>`<a href="../${city}/#${h}">${im(city,h)}<span>${HN[h]}</span></a>`).join('')}</div></div></details>`}
-o+=`<h2>미리 예약할 것</h2><ul><li><b>1/15 노보리베쓰 버스 왕복</b><p>당일치기가 되는 버스는 하루 한 쌍뿐이에요. <a class="l" href="https://www.donanbus.co.jp/map/sap_onsen">도난버스</a></p></li><li><b>1/13 국제스키장 버스 왕복</b><p>1/12 17:00까지 인터넷으로 해요.</p></li><li><b>1/12 디밥 재즈 공연</b><p>예약하면 500엔 싸요.</p></li></ul>`;
-document.getElementById('o').innerHTML=o;
-const A=[...document.querySelectorAll('details')];
-A.forEach(e=>e.addEventListener('toggle',()=>{if(!e.open){if(location.hash==='#'+e.id)history.replaceState(null,'',location.pathname);return}A.forEach(x=>{if(x!==e)x.open=false});history.replaceState(null,'','#'+e.id);const y=e.getBoundingClientRect().top;if(y<62||y>innerHeight*.6)scrollTo({top:scrollY+y-68,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
-const j=new Date(Date.now()+324e5),td='d'+String(j.getUTCMonth()+1).padStart(2,'0')+String(j.getUTCDate()).padStart(2,'0'),op=document.getElementById(location.hash.slice(1))||(j.getUTCFullYear()===2027?document.getElementById(td):null);
-if(op&&op.matches('details'))op.open=true;
-document.getElementById('bk').onclick=()=>{if(document.referrer.startsWith(location.origin)&&history.length>1)history.back();else location.href='../tokyo/'};
+const HN={akihabara:'아키하바라',kanda:'간다',marunouchi:'마루노우치',harajuku:'하라주쿠',shibuyaeki:'시부야',ebisu:'에비스',kamakura:'가마쿠라',enoshima:'에노시마',kuramae:'구라마에',asakusabashi:'아사쿠사바시',bakurocho:'바쿠로초',yurakucho:'유라쿠초',koenji:'고엔지',shimokita:'시모키타자와',gotokuji:'고토쿠지',sangenjaya:'산겐자야',kudan:'구단시타',jimbocho:'진보초',nishishinjuku:'니시신주쿠',kabukicho:'가부키초',tanuki:'다누키코지',sapporoeki:'삿포로역',susukino:'스스키노',odori:'오도리 공원',kokusai:'국제스키장',minami7:'스스키노 남쪽',sakaimachi:'오타루 사카이마치',otarueki:'오타루역',unga:'오타루 운하',fushimi:'모이와산',noboribetsu:'노보리베쓰',nishi11:'니시11초메',nijo:'니조시장',chitose:'신치토세 공항'};
+const $=i=>document.getElementById(i),dk=$('deck'),ds=$('ds'),city=k=>k<'0112'?'tokyo':'sapporo',md=k=>`${+k.slice(0,2)}/${+k.slice(2)}`,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pic=(q,h)=>h==='kamakura'?`<svg viewBox="0 0 48 48" aria-hidden="true">${R(0,0,48,48,'#0f8a72')+P('M7 12Q24 17 41 12M11 20H37M15 14V38M33 14V38','','#ff6a4d',4)}</svg>`:h==='enoshima'?`<svg viewBox="0 0 48 48" aria-hidden="true">${R(0,0,48,48,'#ff9550')+C(33,22,8,'#ffe26b')+R(0,28,48,20,'#0b7f8e')+P('M4 29Q14 16 27 29Z','#134058')}</svg>`:`<img src="../${q}/thumb/${h}.jpg" alt="" width="48" height="48">`;
+ds.innerHTML=D.map(([k,w],i)=>`${k==='0112'?'<i></i>':''}<button type="button" data-i="${i}" class="${/토|일/.test(w)?'hol':''}" style="--c:${S[i][0]};--k:${S[i][1]}" aria-label="${md(k)} ${w}">${+k.slice(2)}<small>${w[0]}</small></button>`).join('');
+dk.innerHTML=D.map(([k,w,t],i)=>`<button type="button" class="po" data-i="${i}" style="--c:${S[i][0]};--k:${S[i][1]}"><svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${A[k]()}</svg><div><span>${md(k)} ${w.length>1?w.replace('·',', '):w+'요일'}</span><h2>${t}</h2></div></button>`).join('');
+const B=[...ds.querySelectorAll('button')],O=[...dk.children],grp=(q,L)=>L.map(([h,T])=>`<div class="gr"><a class="hd" href="../${q}/#${h}">${pic(q,h)}${HN[h]}<em>지도</em></a>${T.map(([a,b,c])=>`<div class="st"><i>${a}</i><div><b>${b}</b><p>${c}</p></div></div>`).join('')}</div>`).join('');
+let cur=-1;
+const show=i=>{if(i===cur)return;cur=i;const[k,,,L,s,N,m,n]=D[i],q=city(k);
+ B.forEach((e,j)=>{j===i?e.setAttribute('aria-current','date'):e.removeAttribute('aria-current')});O.forEach((e,j)=>e.classList.toggle('on',j===i));
+ const b=B[i];ds.scrollTo({left:b.offsetLeft-ds.offsetLeft-ds.clientWidth/2+b.offsetWidth/2,behavior:calm?'auto':'smooth'});
+ $('p').innerHTML=`<section class="sec dy${s?'':' solo'}"><h3>낮</h3>${grp(q,L)}</section>${s?`<section class="su"><div><time>${s[0]}</time><b>${s[1]}</b><p>${s[2]}</p><a href="../${q}/#${s[3]}">${HN[s[3]]} 지도 보기</a></div></section><section class="sec nt"><h3>밤</h3>${grp(q,N)}</section>`:''}<div class="mi" style="--c:${S[i][0]};--k:${S[i][1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.500 4L17 13H5"/></svg><div><span>오늘의 미션</span><b>${m}</b></div></div>${n?`<p class="no">${n}</p>`:''}`;
+ history.replaceState(null,'','#d'+k)};
+const go=(i,f)=>{const e=O[i];dk.scrollTo({left:e.offsetLeft-dk.offsetLeft-(dk.clientWidth-e.offsetWidth)/2,behavior:f||calm?'auto':'smooth'});show(i)};
+let hold=0,t;dk.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(Date.now()<hold)return;const c=dk.getBoundingClientRect(),x=c.left+c.width/2;let g=0,d=1e9;O.forEach((e,j)=>{const r=e.getBoundingClientRect(),v=Math.abs(r.left+r.width/2-x);if(v<d){d=v;g=j}});show(g)},110)},{passive:true});
+[ds,dk].forEach(e=>e.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;hold=Date.now()+700;go(+b.dataset.i);if(e===ds&&scrollY>dk.offsetHeight*.6)scrollTo({top:0,behavior:calm?'auto':'smooth'})}));
+const j=new Date(Date.now()+324e5),td=String(j.getUTCMonth()+1).padStart(2,'0')+String(j.getUTCDate()).padStart(2,'0');let s0=D.findIndex(d=>'#d'+d[0]===location.hash);if(s0<0&&j.getUTCFullYear()===2027)s0=D.findIndex(d=>d[0]===td);
+go(Math.max(0,s0),1);addEventListener('resize',()=>{hold=Date.now()+400;go(cur,1)});
+$('bk').onclick=()=>{if(document.referrer.startsWith(location.origin)&&history.length>1)history.back();else location.href=cur>6?'../sapporo/':'../tokyo/'};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
-}</script><script>{const V='2b36327e25',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script></body></html>
+}</script><script>{const V='9b0f1de3da',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script></body></html>
