@@ -177,9 +177,9 @@ if(C.web){fetch('data/ph.json').then(r=>r.json()).then(d=>{WT=d;const go=()=>PP.
 const GX={};let gp=null,gbad=false;
 const gload=()=>gp||=new Promise((ok,no)=>{const s=document.createElement('script');window.__gok=()=>google.maps.importLibrary('places').then(ok,no);window.gm_authFailure=()=>{gbad=true;document.querySelectorAll('[data-gx]').forEach(e=>e.remove())};s.src='https://maps.googleapis.com/maps/api/js?'+new URLSearchParams({key:C.gk,v:'weekly',loading:'async',language:'ko',region:'JP',libraries:'places',callback:'__gok'});s.onerror=no;document.head.append(s)});
 // 장소 번호는 구글이 오래 보관해도 된다고 한 값이라 폰에 남겨 다시 찾지 않는다
-let GI={};try{GI=JSON.parse(localStorage.getItem(C.key+'-gid')||'{}')}catch{}
+let GID={};try{GID=JSON.parse(localStorage.getItem(C.key+'-gid')||'{}')}catch{}
 const gmk=(t,o)=>Object.assign(document.createElement(t),o);
-const gid=p=>GI[p.id]!==undefined?Promise.resolve(GI[p.id]):new Promise(ok=>{const s=gmk('gmp-place-search'),q=gmk('gmp-place-text-search-request',{textQuery:dq(p),maxResultCount:1,locationRestriction:{south:p.la-.005,north:p.la+.005,west:p.lo-.006,east:p.lo+.006}});s.className='gq';let t=0;const end=(v,keep)=>{clearTimeout(t);s.remove();if(keep){GI[p.id]=v;try{localStorage.setItem(C.key+'-gid',JSON.stringify(GI))}catch{}}ok(v)};
+const gid=p=>GID[p.id]!==undefined?Promise.resolve(GID[p.id]):new Promise(ok=>{const s=gmk('gmp-place-search'),q=gmk('gmp-place-text-search-request',{textQuery:dq(p),maxResultCount:1,locationRestriction:{south:p.la-.005,north:p.la+.005,west:p.lo-.006,east:p.lo+.006}});s.className='gq';let t=0;const end=(v,keep)=>{clearTimeout(t);s.remove();if(keep){GID[p.id]=v;try{localStorage.setItem(C.key+'-gid',JSON.stringify(GID))}catch{}}ok(v)};
   s.addEventListener('gmp-load',()=>end(s.places?.[0]?.id||0,1));s.addEventListener('gmp-error',()=>end(0));t=setTimeout(()=>end(0),12000);s.append(q,gmk('gmp-place-all-content'));document.body.append(s)});
 const gel=(id,full)=>{const d=gmk(full?'gmp-place-details':'gmp-place-details-compact'),k=gmk('gmp-place-details-place-request');k.place=id;if(!full)d.setAttribute('orientation','vertical');d.append(k,gmk('gmp-place-all-content'));return d};
 async function gfill(e,more=true){const p=ID[e.dataset.gx];if(!p||gbad||!p.la)return;if(GX[p.id]){e.append(GX[p.id]);return}
