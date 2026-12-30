@@ -271,3 +271,7 @@ small u{text-decoration:none;font-weight:700;margin-left:6px;white-space:nowrap}
 .wb,.wb:last-of-type{padding:0 10px 0 0;overflow:hidden}.wb .mw,.wb .mw.tr{width:58px;height:auto;align-self:stretch;min-height:66px;margin:0;padding:6px;background:#141d2a;fill:#56667d;stroke:none}.wb .mw .on{fill:var(--w);stroke:var(--w);stroke-width:1.2}.wb .mw.tr{fill:none;stroke:var(--w);stroke-width:1.8;padding:15px}
 @media(max-width:560px){.wb,.wb:last-of-type{padding:0 5px 0 0;gap:0 7px;min-height:54px}.wb .mw,.wb .mw.tr{width:41px;min-height:54px;padding:3px}.wb .mw.tr{padding:10px}}
 .pkl{margin-bottom:6px}
+
+.g-beach{--c0:light-dark(#cdeffb,#1b6480);--ct:light-dark(#065a78,#fff)}.g-dive{--c0:light-dark(#d9e6fb,#234f95);--ct:light-dark(#1a4686,#fff)}.g-golf{--c0:light-dark(#d6f0d3,#256b2a);--ct:light-dark(#1f5c23,#fff)}.g-okisoba{--c0:light-dark(#fde5d3,#954b23);--ct:light-dark(#8a3a0c,#fff)}.g-steak{--c0:light-dark(#fce1dc,#952b23);--ct:light-dark(#852720,#fff)}.g-agu{--c0:light-dark(#fbdfec,#8f2a5e);--ct:light-dark(#872f5b,#fff)}.g-taco{--c0:light-dark(#f8eac0,#7a601a);--ct:light-dark(#6b5200,#fff)}.g-pork{--c0:light-dark(#fae5cc,#8a5320);--ct:light-dark(#7d450d,#fff)}
+.mons .day:first-child{grid-column:1/-1}
+.wx{margin:10px 0 0}.wx b{margin-right:6px}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script>performance.setResourceTimingBufferSize?.(3000)</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오키나와 놀고먹을지도</title>
+<meta name="description" content="오키나와 본섬과 가까운 섬에서 놀 곳과 먹을 곳을 진짜 지도 위에서 동네별, 종류별로 고르는 안내서. 나하 시내, 슈리, 남부, 차탄과 고자, 온나, 츄라우미, 얀바루, 게라마와 이에섬까지. 골프장, 해변, 스노클링, 도자기 공방, 빈티지, 달별 행사와 오키나와 소바, 스테이크, 타코라이스 맛집을 핀으로 보여 준다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#fbf7f2">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#202936">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="back" class="bk" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>뒤로</button>
+  <div class="tt"><h1>오키나와 놀고먹을지도</h1><p id="lead">위 스위치로 놀거리와 먹을거리를 바꿔 가며 보세요.</p></div>
+  <div class="seg" role="group" aria-label="지도에 보여 줄 것"><button type="button" data-m="play" class="on" aria-pressed="true">놀거리</button><button type="button" data-m="eat" aria-pressed="false">먹을거리</button></div>
+  <nav class="nv" aria-label="다른 화면"><a href="#events" data-v="events">이벤트</a><a href="#guide" data-v="guide">꿀팁</a></nav>
+</header>
+<main>
+<section id="v-map">
+  <div class="tools">
+    <div class="fr"><label class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="찾기" autocomplete="off" aria-label="동네, 가게, 음식 찾기"></label>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="종류"></div>
+    <div class="flags" id="flags" role="group" aria-label="조건"></div>
+  </div>
+  <div class="split">
+    <div class="mapbox"><div id="mapbox" role="application" aria-label="오키나와 지도"></div><p id="mapmsg" class="mapmsg">지도를 불러오고 있어요</p><div class="mbs"><button id="all" class="mbtn" type="button">오키나와 전체</button><button id="near" class="mbtn" type="button">이 근처</button><button id="north" class="mbtn cmp" type="button" aria-label="지도 돌리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4.500 10h-9z" fill="#d6402b"/><path d="M12 22L7.500 12h9z" fill="#b9aca0"/></svg></button></div><p id="rot" class="net rot" role="status" hidden>두 손가락으로 돌리거나 나침반을 옆으로 끌어 보세요.</p><p id="net" class="net" role="status" hidden>인터넷이 끊겼어요. 이미 본 지도와 동네 글은 그대로 볼 수 있어요.</p></div>
+    <div class="sheet" id="sheet" data-s="peek"><button id="grab" type="button" class="grab" aria-controls="panel"><i></i><span id="shT"></span></button><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+<section id="v-events" class="wrap" hidden></section>
+<section id="v-guide" class="wrap" hidden></section>
+</main>
+<footer class="wrap" id="foot"></footer>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="city.js"></script>
+<script src="app.js"></script>
+<script>{const V='18bab11727',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script><script>window.__keep=async()=>{const c=await caches.open('map-2'),D=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).filter(u=>!/maps\.g/.test(u)),J=['places','eat','events','guide','hoods','best','map','zones','ph','wiki','tl'].map(f=>new URL('data/'+f+'.json',location.href).href),R=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&!u.includes('/tiles/')||/cdn\.jsdelivr\.net|fonts\.g(static|oogleapis)\.com/.test(u));let bad=0;await Promise.all([...new Set([location.href.split('#')[0],...D,...J,...R])].map(async u=>{try{if(await c.match(u))return;const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}catch{bad++}}));return bad};if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(()=>new Promise(r=>setTimeout(r,2500))).then(()=>__keep()).catch(()=>{}))</script>
+</body>
+</html>
