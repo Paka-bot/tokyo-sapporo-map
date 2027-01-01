@@ -20,29 +20,30 @@
 <header class="top">
   <button id="back" class="bk" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>뒤로</button>
   <div class="tt"><h1>오키나와 놀고먹을지도</h1><p id="lead">위 스위치로 놀거리와 먹을거리를 바꿔 가며 보세요.</p></div>
-  <div class="seg" role="group" aria-label="지도에 보여 줄 것"><button type="button" data-m="play" class="on" aria-pressed="true">놀거리</button><button type="button" data-m="eat" aria-pressed="false">먹을거리</button></div>
-  <nav class="nv" aria-label="다른 화면"><a href="#events" data-v="events">이벤트</a><a href="#guide" data-v="guide">꿀팁</a></nav>
+  <div class="seg" role="group" aria-label="지도에 보여 줄 것"><button type="button" data-m="play" class="on" aria-pressed="true">놀거리</button><button type="button" data-m="eat" aria-pressed="false">먹을거리</button><button type="button" data-m="golf" aria-pressed="false">골프</button></div>
+  <nav class="nv" aria-label="다른 화면"><a href="#events" data-v="events"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M3.500 10.500h17"/></svg>행사</a><a href="#guide" data-v="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2V16h5v-.100c0-.800.400-1.500 1-2A6 6 0 0 0 12 3z"/></svg>꿀팁</a></nav>
 </header>
 <main>
 <section id="v-map">
   <div class="tools">
-    <div class="fr"><label class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="찾기" autocomplete="off" aria-label="동네, 가게, 음식 찾기"></label>
+    <div class="fr"><label class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="라멘, 해변, 동네 이름" autocomplete="off" aria-label="동네, 가게, 음식 찾기"></label>
     </div>
     <div class="cats" id="cats" role="group" aria-label="종류"></div>
     <div class="flags" id="flags" role="group" aria-label="조건"></div>
   </div>
   <div class="split">
-    <div class="mapbox"><div id="mapbox" role="application" aria-label="오키나와 지도"></div><p id="mapmsg" class="mapmsg">지도를 불러오고 있어요</p><div class="mbs"><button id="all" class="mbtn" type="button">오키나와 전체</button><button id="near" class="mbtn" type="button">이 근처</button><button id="north" class="mbtn cmp" type="button" aria-label="지도 돌리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4.500 10h-9z" fill="#d6402b"/><path d="M12 22L7.500 12h9z" fill="#b9aca0"/></svg></button></div><p id="rot" class="net rot" role="status" hidden>두 손가락으로 돌리거나 나침반을 옆으로 끌어 보세요.</p><p id="net" class="net" role="status" hidden>인터넷이 끊겼어요. 이미 본 지도와 동네 글은 그대로 볼 수 있어요.</p></div>
+    <div class="mapbox"><div id="mapbox" role="application" aria-label="오키나와 지도"></div><p id="mapmsg" class="mapmsg">지도를 불러오고 있어요</p><div class="mbs"><button id="all" class="mbtn" type="button">오키나와 전체</button><button id="near" class="mbtn" type="button">이 근처</button><button id="fzb" class="mbtn fzb" type="button" aria-pressed="false"><b>가+</b><span>글씨</span></button><button id="north" class="mbtn cmp" type="button" aria-label="지도 돌리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4.500 10h-9z" fill="#d6402b"/><path d="M12 22L7.500 12h9z" fill="#b9aca0"/></svg></button></div><p id="rot" class="net rot" role="status" hidden>두 손가락으로 돌리거나 나침반을 옆으로 끌어 보세요.</p><p id="net" class="net" role="status" hidden>인터넷이 끊겼어요. 이미 본 지도와 동네 글은 그대로 볼 수 있어요.</p></div>
     <div class="sheet" id="sheet" data-s="peek"><button id="grab" type="button" class="grab" aria-controls="panel"><i></i><span id="shT"></span></button><div class="panel" id="panel"></div></div>
   </div>
 </section>
 <section id="v-events" class="wrap" hidden></section>
 <section id="v-guide" class="wrap" hidden></section>
 </main>
+<dialog id="taxi" aria-label="기사님께 보여 주는 화면"><p class="t1" lang="ja">こちらまでお願いします。</p><p id="txn" lang="ja"></p><p id="txa" lang="ja"></p><p id="txk"></p><button id="txc" class="btn" type="button">닫기</button></dialog>
 <footer class="wrap" id="foot"></footer>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script src="city.js"></script>
 <script src="app.js"></script>
-<script>{const V='b178f6200b',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script><script>window.__keep=async()=>{const c=await caches.open('map-2'),D=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).filter(u=>!/maps\.g/.test(u)),J=['places','eat','events','guide','hoods','best','map','zones','ph','wiki','tl'].map(f=>new URL('data/'+f+'.json',location.href).href),R=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&!u.includes('/tiles/')||/cdn\.jsdelivr\.net|fonts\.g(static|oogleapis)\.com/.test(u));let bad=0;await Promise.all([...new Set([location.href.split('#')[0],...D,...J,...R])].map(async u=>{try{if(await c.match(u))return;const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}catch{bad++}}));return bad};if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(()=>new Promise(r=>setTimeout(r,2500))).then(()=>__keep()).catch(()=>{}))</script>
+<script>{const V='93f15128d5',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script><script>window.__keep=async()=>{const c=await caches.open('map-2'),D=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).filter(u=>!/maps\.g/.test(u)),J=['places','eat','events','guide','hoods','best','map','zones','ph','wiki','tl'].map(f=>new URL('data/'+f+'.json',location.href).href),R=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)&&!u.includes('/tiles/')||/cdn\.jsdelivr\.net|fonts\.g(static|oogleapis)\.com/.test(u));let bad=0;await Promise.all([...new Set([location.href.split('#')[0],...D,...J,...R])].map(async u=>{try{if(await c.match(u))return;const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}catch{bad++}}));return bad};if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(()=>new Promise(r=>setTimeout(r,2500))).then(()=>__keep()).catch(()=>{}))</script>
 </body>
 </html>
