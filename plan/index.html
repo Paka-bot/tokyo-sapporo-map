@@ -38,7 +38,7 @@ footer{max-width:720px;margin:34px auto 0;padding:0 16px calc(44px + env(safe-ar
 @media(prefers-reduced-motion:no-preference){.on .bob{animation:b 3.2s ease-in-out infinite alternate}.on .spin{animation:s 40s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes b{to{transform:translateY(-7px)}}@keyframes s{to{transform:rotate(360deg)}}}
 @media(prefers-reduced-motion:reduce){.po{transition:none}}
 @media(min-width:760px){#deck{gap:18px;scrollbar-width:thin}#deck::-webkit-scrollbar{display:block;height:10px}.days{gap:8px}}
-.ea{display:table;margin:2px 0 5px;padding:3px 10px;border-radius:9px;background:#ffd95a;color:#23263b;font:800 15px/1.4 var(--h)}
+.ea.dr{background:#cbb8ff}.ea{display:table;margin:2px 0 5px;padding:3px 10px;border-radius:9px;background:#ffd95a;color:#23263b;font:800 15px/1.4 var(--h)}
 .ml{margin:0 0 26px}.ml button{display:grid;grid-template-columns:64px minmax(0,1fr);width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--fill)}.ml strong{font:850 17px/1.45 var(--h)}.ml strong small{display:block;font:650 14px/1.3 "Pretendard Variable",sans-serif;color:var(--ink2)}.ml strong.hol,.ml strong.hol small{color:var(--red)}.ml span{display:block;font-size:15px;line-height:1.55;color:var(--ink2)}.ml span b{display:inline;color:var(--ink);font-size:16px;font-weight:750}
 @media(min-width:700px){.ml button>div{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 </style></head>
@@ -70,7 +70,9 @@ const D=[
  ['marunouchi',[['15:30','도쿄역 마루노우치 역사','붉은 벽돌 역이에요. 안으로 들어가 둥근 천장도 올려다보세요.']]]],
  ['16:41','KITTE 옥상정원에서','도쿄역 지붕과 드나드는 기차를 내려다봐요. 무료, 22:00까지.','marunouchi'],[
  ['marunouchi',[['17:15','나카도리 금빛 가로수 길','도쿄역에서 유라쿠초 쪽으로 걸어요. 23:00까지 켜져요.']]],
- ['yurakucho',[['18:00','도쿄 미드타운 히비야','6층 정원에서 불 켜진 빌딩과 캄캄한 황궁 숲을 같이 봐요. 무료, 조명은 23:00까지.'],['19:00','모쓰야키 돈톤','1953년부터 철길 아래에서 숯불 내장꼬치를 구워요. 된장 내장조림도 시키세요. 2,000~4,000엔.','저녁 숯불꼬치와 한잔'],['20:30','사케야 하나이치','양조장이 직접 하는 사케집이에요. 한 사람 1,500엔쯤이면 마셔요. 22:30까지.']]]],
+ ['yurakucho',[['18:00','도쿄 미드타운 히비야','6층 정원에서 불 켜진 빌딩과 캄캄한 황궁 숲을 같이 봐요. 무료, 조명은 23:00까지.']]],
+ ['ginza',[['18:40','다이메이안','생선 가게로 시작해 1957년부터 이어진 소바집이에요. 겨울에만 나오는 미나리 소바를 시키세요. 1,300엔쯤. 20:15에 닫기도 하니 먼저 들러요. 쉬는 날이면 유라쿠초역 앞 돈카쓰집 아케보노로 가요.','저녁 소바']]],
+ ['yurakucho',[['20:00','모쓰야키 돈톤','1953년부터 철길 아래에서 숯불 내장꼬치를 구워요. 저녁은 먹었으니 술에 꼬치 두세 개만 시켜요. 22:15까지.','술 한잔']]]],
  '머리 위로 기차가 몇 번 지나가는지 세기','미드타운은 롯폰기에도 있어요. 마루노우치와 유라쿠초 사이에 있는 히비야 쪽으로 넣었어요.'],
 ['0106','수','황궁에서 강가 섬까지',[
  ['marunouchi',[['9:30','고쿄 히가시교엔','옛 에도성 성벽과 천수각 터를 걸어요. 무료, 입장은 15:30까지.'],['11:30','하레하지메 새해 행사','황궁 바로 앞 오테마치에서 이날만 해요. 붓글씨로 새해 다짐을 쓰고 단팥죽도 받아요. 200그릇, 무료.']]],
@@ -82,7 +84,7 @@ const D=[
  ['jimbocho',[['11:00','우동 마루카','도쿄에서 손꼽는 사누키 우동집이에요. 가케우동에 튀김을 얹으세요. 1,000엔대. 지난해에는 1/6까지 쉬었으니 먼저 확인하세요. 닫혀 있으면 가까운 사사긴으로 가요.','점심 우동'],['12:15','마그니프','1970~90년대 일본 패션 잡지가 시기별로 꽂혀 있어요.'],['13:00','에코 레코드','소파에 앉아 중고 레코드를 들어 보고 골라요.'],['','오쿠노 카루타점','화투와 카드놀이만 파는 가게예요. 18:00까지.']]],
  ['koishikawa',[['14:45','도쿄돔 시티','건물을 뚫고 지나가는 롤러코스터가 1,800엔이에요. 가운데 살이 없는 대관람차는 1,000엔. 타고 싶은 것만 표를 사요.']]]],
  ['16:42','분쿄 시빅센터 25층에서','신주쿠 고층 빌딩 쪽이 트인 무료 전망대예요. 맑으면 후지산 윤곽이 보여요.','koishikawa'],[
- ['kagurazaka',[['17:45','효고요코초와 가쿠렌보요코초','돌바닥 골목이 미로처럼 이어져요. 고라쿠엔역에서 이다바시역까지 한 정거장이에요.'],['18:45','쓰지한 가구라자카점','해산물을 덮밥으로 먹다가 마지막에 도미 국물을 부어 오차즈케로 끝내요. 1,350엔부터. 예약은 안 받고 마지막 주문은 21:00이에요.','저녁 오차즈케'],['20:15','간자케토 아테 마메칸','데운 사케에 작은 안주를 맞춰 먹는 2층 술집이에요. 23:00까지.']]]],
+ ['kagurazaka',[['17:45','효고요코초와 가쿠렌보요코초','돌바닥 골목이 미로처럼 이어져요. 고라쿠엔역에서 이다바시역까지 한 정거장이에요.'],['18:45','쓰지한 가구라자카점','해산물을 덮밥으로 먹다가 마지막에 도미 국물을 부어 오차즈케로 끝내요. 1,350엔부터. 예약은 안 받고 마지막 주문은 21:00이에요.','저녁 오차즈케'],['20:15','간자케토 아테 마메칸','데운 사케에 작은 안주를 맞춰 먹는 2층 술집이에요. 훈제 팥소가 517엔이에요. 23:00까지.','술 한잔']]]],
  '내가 태어난 해의 잡지 찾기','쓰지한은 덮밥집이라 오래 앉아 마시기는 어려워요. 그래서 한잔은 골목 술집으로 이어 넣었어요.'],
 ['0108','금','신주쿠에서 에비스까지',[
  ['sanchome',[['10:15','이세탄 신주쿠 본점','겨울 세일 중이에요. 1월 초라 아직 사이즈가 남아 있을 때예요.'],['11:15','오로지','1921년에 연 작은 돈카쓰집이에요. 문 여는 시각에 가세요. 카레에 돈카쓰를 올린 「돈동」이 1,200엔쯤이에요.','점심 돈카쓰']]],
@@ -90,7 +92,7 @@ const D=[
  ['shibuyaeki',[['14:45','패션 잡지 60년 전시','옛 표지 1,000점쯤을 무료로 봐요. 20:00까지.']]]],
  ['16:43','시부야 스카이 옥상에서','15:40쯤 올라가면 낮, 노을, 야경을 한 번에 봐요. 예매 3,400엔. 표가 없으면 에비스 가든플레이스 38층에서 무료로 봐요.','shibuyaeki'],[
  ['shibuyaeki',[['17:30','미야시타 파크','긴 건물 옥상이 공원이고 아래는 전부 가게예요. 마지막 쇼핑을 해요.']]],
- ['ebisu',[['18:45','다쓰야 에키마에점','단골이 많은 역 앞 내장꼬치 술집이에요. 꼬치 몇 개에 호피를 시키세요.','저녁 이자카야'],['20:30','에비스 바카라 샹들리에','광장 한가운데 아주 큰 크리스털 샹들리에가 켜져요. 23:00까지, 무료예요.']]]],
+ ['ebisu',[['18:30','오야도리 추카소바 아야카와 본점','노계로 국물을 낸 간장 라멘집이에요. 930엔부터. 면이 떨어지면 일찍 닫으니 먼저 먹어요.','저녁 라멘'],['19:30','에비스 바카라 샹들리에','광장 한가운데 아주 큰 크리스털 샹들리에가 켜져요. 23:00까지, 무료예요.'],['20:15','다쓰야 에키마에점','단골이 많은 역 앞 내장꼬치 술집이에요. 호피 한 잔에 꼬치 몇 개만 시켜요.','술 한잔']]]],
  '세일에서 반값 이하로 하나 건지기'],
 ['0109','토','바다 보러 가자',[
  ['kamakura',[['9:30','이와타 커피점','30분 걸려 굽는 두꺼운 핫케이크로 아침을 먹어요.'],['','에노덴 하루권','1/11까지는 표에 새해 제비가 찍혀 나와요. 800엔. 토요일은 붐비니 오전에 타세요.']]],
@@ -151,14 +153,14 @@ const $=i=>document.getElementById(i),dk=$('deck'),ds=$('ds'),city=k=>k<'0112'?'
 const pic=(q,h)=>h==='kamakura'?`<svg viewBox="0 0 48 48" aria-hidden="true">${R(0,0,48,48,'#0f8a72')+P('M7 12Q24 17 41 12M11 20H37M15 14V38M33 14V38','','#ff6a4d',4)}</svg>`:h==='enoshima'?`<svg viewBox="0 0 48 48" aria-hidden="true">${R(0,0,48,48,'#ff9550')+C(33,22,8,'#ffe26b')+R(0,28,48,20,'#0b7f8e')+P('M4 29Q14 16 27 29Z','#134058')}</svg>`:h==='yokohama'?`<svg viewBox="0 0 48 48" aria-hidden="true">${R(0,0,48,48,'#2b3fae')+'<circle cx="24" cy="22" r="13" fill="none" stroke="#ffe14a" stroke-width="4"/>'+P('M15 42 24 22 33 42','','#ffe14a',3)+R(0,42,48,6,'#25d0e6')}</svg>`:`<img src="../${q}/thumb/${h}.jpg" alt="" width="48" height="48">`;
 ds.innerHTML=D.map(([k,w],i)=>`${k==='0112'?'<i></i>':''}<button type="button" data-i="${i}" class="${/토|일/.test(w)?'hol':''}" style="--c:${S[i][0]};--k:${S[i][1]}" aria-label="${md(k)} ${w}">${+k.slice(2)}<small>${w[0]}</small></button>`).join('');
 dk.innerHTML=D.map(([k,w,t],i)=>`<button type="button" class="po" data-i="${i}" style="--c:${S[i][0]};--k:${S[i][1]}"><svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${A[k]()}</svg><div><span>${md(k)} ${w.length>1?w.replace('·',', '):w+'요일'}</span><h2>${t}</h2></div></button>`).join('');
-const B=[...ds.querySelectorAll('button')],O=[...dk.children],grp=(q,L)=>L.map(([h,T])=>`<div class="gr"><a class="hd" href="../${q}/#${h}">${pic(q,h)}${HN[h]}<em>지도</em></a>${T.map(([a,b,c,e])=>`<div class="st"><i>${a}</i><div>${e?`<span class="ea">${e}</span>`:''}<b>${b}</b><p>${c}</p></div></div>`).join('')}</div>`).join('');
+const B=[...ds.querySelectorAll('button')],O=[...dk.children],grp=(q,L)=>L.map(([h,T])=>`<div class="gr"><a class="hd" href="../${q}/#${h}">${pic(q,h)}${HN[h]}<em>지도</em></a>${T.map(([a,b,c,e])=>`<div class="st"><i>${a}</i><div>${e?`<span class="ea${e[0]==="술"?" dr":""}">${e}</span>`:''}<b>${b}</b><p>${c}</p></div></div>`).join('')}</div>`).join('');
 let cur=-1;
 const show=i=>{if(i===cur)return;cur=i;const[k,,,L,s,N,m,n]=D[i],q=city(k);
  B.forEach((e,j)=>{j===i?e.setAttribute('aria-current','date'):e.removeAttribute('aria-current')});O.forEach((e,j)=>e.classList.toggle('on',j===i));
  const b=B[i];ds.scrollTo({left:b.offsetLeft-ds.offsetLeft-ds.clientWidth/2+b.offsetWidth/2,behavior:calm?'auto':'smooth'});
  $('p').innerHTML=`<section class="sec dy${s?'':' solo'}"><h3>낮</h3>${grp(q,L)}</section>${s?`<section class="su"><div><time>${s[0]}</time><b>${s[1]}</b><p>${s[2]}</p><a href="../${q}/#${s[3]}">${HN[s[3]]} 지도 보기</a></div></section><section class="sec nt"><h3>밤</h3>${grp(q,N)}</section>`:''}<div class="mi" style="--c:${S[i][0]};--k:${S[i][1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.500 4L17 13H5"/></svg><div><span>오늘의 미션</span><b>${m}</b></div></div>${n?`<p class="no">${n}</p>`:''}`;
  history.replaceState(null,'','#d'+k)};
-[0,1].forEach(n=>{$('m'+n).innerHTML=D.map(([k,w,,L,,N],i)=>{if((k<'0112')!==(n===0))return'';const e=[...L,...N].flatMap(g=>g[1]).filter(t=>t[3]);return`<button type="button" data-i="${i}"><strong class="${/토|일/.test(w)?'hol':''}">${md(k)}<small>${w[0]}요일</small></strong><div>${e.map(t=>`<span>${t[3].split(' ')[0]} <b>${t[3].split(' ').slice(1).join(' ')}</b><br>${t[1]}</span>`).join('')}</div></button>`}).join('')});
+[0,1].forEach(n=>{$('m'+n).innerHTML=D.map(([k,w,,L,,N],i)=>{if((k<'0112')!==(n===0))return'';const e=[...L,...N].flatMap(g=>g[1]).filter(t=>t[3]&&t[3][0]!=='술');return`<button type="button" data-i="${i}"><strong class="${/토|일/.test(w)?'hol':''}">${md(k)}<small>${w[0]}요일</small></strong><div>${e.map(t=>`<span>${t[3].split(' ')[0]} <b>${t[3].split(' ').slice(1).join(' ')}</b><br>${t[1]}</span>`).join('')}</div></button>`}).join('')});
 document.querySelectorAll('.ml').forEach(e=>e.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;hold=Date.now()+700;go(+b.dataset.i);scrollTo({top:0,behavior:calm?'auto':'smooth'})}));
 const go=(i,f)=>{const e=O[i];dk.scrollTo({left:e.offsetLeft-dk.offsetLeft-(dk.clientWidth-e.offsetWidth)/2,behavior:f||calm?'auto':'smooth'});show(i)};
 let hold=0,t;dk.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(Date.now()<hold)return;const c=dk.getBoundingClientRect(),x=c.left+c.width/2;let g=0,d=1e9;O.forEach((e,j)=>{const r=e.getBoundingClientRect(),v=Math.abs(r.left+r.width/2-x);if(v<d){d=v;g=j}});show(g)},110)},{passive:true});
@@ -167,4 +169,4 @@ const j=new Date(Date.now()+324e5),td=String(j.getUTCMonth()+1).padStart(2,'0')+
 go(Math.max(0,s0),1);addEventListener('resize',()=>{hold=Date.now()+400;go(cur,1)});
 $('bk').onclick=()=>{if(document.referrer.startsWith(location.origin)&&history.length>1)history.back();else location.href=cur>6?'../sapporo/':'../tokyo/'};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
-}</script><script>{const V='9296fe40ce',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script></body></html>
+}</script><script>{const V='3b966b3af7',ck=()=>{if(document.hidden||!navigator.onLine)return;fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(v=>{v=v.trim();if(v===V||!v||sessionStorage.getItem('rv')===v)return;sessionStorage.setItem('rv',v);const go=()=>location.reload();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).then(()=>setTimeout(go,600),go)}).catch(()=>{})};addEventListener('load',()=>setTimeout(ck,1500));document.addEventListener('visibilitychange',ck)}</script></body></html>
